@@ -24,6 +24,7 @@ struct HomeView: View {
     @State private var showPaywall = false
     @State private var sort: DocumentSort = .newest
     @State private var searchText = ""
+    @FocusState private var searching: Bool
     @Binding var batch: CapturedBatch?
     @State private var showPhotos = false
     @State private var photoItems: [PhotosPickerItem] = []
@@ -70,14 +71,17 @@ struct HomeView: View {
                                 library(arranged)
                             }
                         }
-                        Color.clear.frame(height: 110)
+                        if !searching { Color.clear.frame(height: 110) }
                     }
                     .padding(20)
                 }
+                .scrollDismissesKeyboard(.interactively)
 
-                InkScanButton(action: startScan)
-                    .padding(.horizontal, 20)
-                    .padding(.bottom, 12)
+                if !searching {
+                    InkScanButton(action: startScan)
+                        .padding(.horizontal, 20)
+                        .padding(.bottom, 12)
+                }
             }
             .safeAreaInset(edge: .bottom) {
                 // -screenshots haelt den Werbeplatz aus den Store-Aufnahmen heraus:
@@ -168,7 +172,7 @@ struct HomeView: View {
     private var libraryReadyForAds: Bool {
         scenePhase == .active && appLock.state == .unlocked && didSeeWelcome && !showWelcome && !iap.isPro &&
         consent.informationReady && !consent.canRequestAds && !Self.isScreenshotRun &&
-        !showPhotos && !importing && !showScanner && batch == nil && selected == nil &&
+        !searching && !showPhotos && !importing && !showScanner && batch == nil && selected == nil &&
         !showSettings && !showMerge && !showPaywall && !creatingFolder && renaming == nil && scanError == nil
     }
 
@@ -245,6 +249,9 @@ struct HomeView: View {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(PaperTheme.inkTertiary)
             TextField("Search documents", text: $searchText)
+                .focused($searching)
+                .submitLabel(.search)
+                .onSubmit { searching = false }
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .foregroundStyle(PaperTheme.inkPrimary)
@@ -253,6 +260,7 @@ struct HomeView: View {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(PaperTheme.inkTertiary)
                 }
+                .accessibilityLabel("Clear search")
                 .buttonStyle(.plain)
             }
         }

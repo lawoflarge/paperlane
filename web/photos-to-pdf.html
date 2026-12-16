@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Photos to PDF Free | JPG and PNG to PDF | Paperlane</title>
+  <meta name="description" content="Combine up to 12 photos into a PDF without uploading them. Reorder JPG, PNG or WebP images and save on Letter, A4 or photo-size pages. Free, with no watermark.">
+  <link rel="canonical" href="https://getpaperlane.vercel.app/photos-to-pdf">
+  <meta name="apple-itunes-app" content="app-id=6780053638, app-argument=https://getpaperlane.vercel.app/photos-to-pdf">
+  <meta property="og:title" content="Turn your photos into one PDF">
+  <meta property="og:description" content="Choose your photos, put them in order and save a PDF. The photos stay in your browser.">
+  <meta property="og:url" content="https://getpaperlane.vercel.app/photos-to-pdf">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/aso-tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/photos.css">
+  <script type="module" src="/photos.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to converter</a>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="/">Paper<span class="mark">lane</span></a>
+      <a class="navlink" href="https://apps.apple.com/app/id6780053638?pt=128877661&amp;ct=paperlane_pdf_web&amp;mt=8">Get the iPhone app</a>
+    </header>
+    <main id="main">
+      <div class="workbench">
+        <div>
+          <h1>Photos to <span class="accent">PDF</span></h1>
+          <p class="lede">Choose up to 12 photos. Put them in order and save one PDF without a watermark.</p>
+          <noscript>Enable JavaScript to make a PDF in this browser.</noscript>
+          <div id="converter" hidden>
+            <div class="drop" id="drop">
+              <input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple hidden>
+              <div id="empty">
+                <svg class="paper-icon" viewBox="0 0 86 74" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="10" y="17" width="44" height="54" rx="4" transform="rotate(-12 10 17)" fill="var(--paper)"/>
+                  <rect x="32" y="4" width="44" height="57" rx="4" transform="rotate(8 32 4)" fill="var(--card)"/>
+                  <path d="m38 16 26 4m-27 4 18 3" stroke-linecap="round"/>
+                  <rect x="37" y="34" width="46" height="23" rx="4" fill="currentColor"/>
+                  <text x="60" y="50" fill="var(--card)" stroke="none" text-anchor="middle" font-size="13" font-weight="800">PDF</text>
+                </svg>
+                <p class="desktop-note">Drop photos here or</p>
+              </div>
+              <div class="page-heading" id="heading" hidden>
+                <h2 id="count">Your pages</h2>
+                <button type="button" class="plain" id="clear">Clear all</button>
+              </div>
+              <ol id="pages" aria-label="PDF page order"></ol>
+              <button type="button" class="primary" id="choose">Choose photos</button>
+              <p class="file-types" id="formats">JPG, PNG or WebP · 25 MB each</p>
+              <button type="button" class="plain" id="sample">Try two sample pages</button>
+            </div>
+            <p id="status" role="status" aria-live="polite"></p>
+            <div class="controls" id="controls" hidden>
+              <label for="size">Page size</label>
+              <select id="size">
+                <option value="photo">Fit each photo</option>
+                <option value="letter">US Letter</option>
+                <option value="a4">A4</option>
+              </select>
+              <a class="primary" id="save" download="Paperlane.pdf">Download PDF</a>
+            </div>
+          </div>
+          <p class="local">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v3"/></svg>
+            Your photos stay in this browser. No upload or account.
+          </p>
+        </div>
+        <aside class="app-link" aria-labelledby="searchable">
+          <img src="/apple-touch-icon.png" class="icon" width="58" height="58" alt="">
+          <h2 id="searchable">Need a searchable PDF?</h2>
+          <p>Scan with Paperlane on iPhone or iPad. Find a receipt by the store name, even if it’s on the last page.</p>
+          <p class="price">Text recognition is free with ads.</p>
+          <a class="aso-badge" href="https://apps.apple.com/app/id6780053638?pt=128877661&amp;ct=paperlane_pdf_web&amp;mt=8">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg"><img src="/app-store-badge.svg" width="165" height="55" alt="Download Paperlane on the App Store"></picture>
+          </a>
+          <figure class="desktop-note">
+            <img src="/photos-app.svg" width="152" height="152" alt="QR code for Paperlane on the App Store">
+            <figcaption>Scan to open the App Store</figcaption>
+          </figure>
+        </aside>
+      </div>
+      <section class="guide">
+        <h2>Before you send your PDF</h2>
+        <details><summary>Can I change the order?</summary><p>Use the arrows next to a page to move it. Each photo becomes one page. Remove a page or clear the list without changing your original photos.</p></details>
+        <details><summary>Which page size should I use?</summary><p>Fit each photo keeps the image’s proportions. Choose US Letter or A4 for printing. Wide photos get landscape pages. The converter fits the full image and leaves white space where needed.</p></details>
+        <details><summary>Can I use a photo from an iPhone?</summary><p>Yes. HEIC also works when your browser can open it. If it can’t, choose a JPG or PNG. Images are converted to JPEG at up to 2,200 pixels on the longer side. Check small text before sending.</p></details>
+        <details><summary>Can I search the finished PDF?</summary><p>The browser makes an image-based PDF. For text you can find and select, <a href="/searchable-pdf-ocr-iphone">scan with on-device text recognition</a> in Paperlane.</p></details>
+        <details><summary>Where are the files saved?</summary><p>Your browser saves the PDF to your downloads or opens it for sharing. If a preview opens on iPhone, use Share and Save to Files. Clearing this page removes the working copy. Any PDF you downloaded stays where you saved it.</p></details>
+      </section>
+    </main>
+    <footer><a href="/">Paperlane scanner</a> · <a href="/scan-document-to-pdf-iphone">Scan on iPhone</a> · <a href="/privacy">Privacy</a></footer>
+  </div>
+</body>
+</html>

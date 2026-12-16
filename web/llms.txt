@@ -9,10 +9,13 @@
 
 ## What it does
 - Scan to PDF: automatic edge detection and perspective correction (Apple VisionKit).
-- Real, multi-page PDFs that open, print, and share anywhere. Never image-only, never watermarked.
-- Local, on-device library you own. Documents never leave the iPhone.
-- Searchable text layer written into every scan by Apple's on-device Vision framework, free, plus library search across the recognized text.
+- Scan several pages into one PDF and share it without a watermark.
+- Scans stay in the on-device library until you choose to share or export them.
+- The app recognizes clear printed text on the device for free. Search your library by file name or recognized text.
 - Paperlane Pro (one-time): export the recognized text as .txt or .docx, smart rename, combine documents, export JPG/PNG, compress PDFs, markup and sign, save a business card as a contact, password-protect PDFs, and remove ads.
+
+## Browser tool
+- [Photos to PDF](https://getpaperlane.vercel.app/photos-to-pdf) turns up to 12 photos into one image-based PDF in the browser. It supports photo size, A4 and US Letter. Files stay on the device. Use the app for on-device text recognition.
 
 ## Privacy
 - No account or cloud sync. Optional app recommendations use aggregate view and open counts. Every scan is processed and stored on-device.
