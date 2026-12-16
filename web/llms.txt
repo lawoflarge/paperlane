@@ -1,6 +1,6 @@
 # Paperlane: Scan to PDF
 
-> Paperlane is a free iPhone app that scans paper documents into clean, multi-page PDFs using Apple's on-device VisionKit edge detection and perspective correction. Scanning, real multi-page PDF export, a searchable on-device text layer on every scan, and the local library are free forever, with no watermark, no scan limit, and no account. The free version is supported by ads. An optional one-time Paperlane Pro purchase adds text export (.txt and .docx), page merging, JPG/PNG export, PDF compression, markup and signing, password protection, and it removes the ads. Everything runs on-device; nothing is uploaded.
+> Paperlane is a free iPhone app that scans paper documents into clean, multi-page PDFs using Apple's on-device VisionKit edge detection and perspective correction. Scanning, real multi-page PDF export, a searchable on-device text layer on every scan, and the local library are free forever, with no watermark, no scan limit, and no account. The free version is supported by ads. An optional one-time Paperlane Pro purchase adds text export (.txt and .docx), page merging, JPG/PNG export, PDF compression, markup and signing, password protection, and it removes the ads. Documents are processed on your iPhone.
 
 ## App
 - [Download on the App Store](https://apps.apple.com/us/app/paperlane-scan-to-pdf/id6780053638): Free, iOS, Productivity.
@@ -15,8 +15,8 @@
 - Paperlane Pro (one-time): export the recognized text as .txt or .docx, smart rename, combine documents, export JPG/PNG, compress PDFs, markup and sign, save a business card as a contact, password-protect PDFs, and remove ads.
 
 ## Privacy
-- No servers, no account, no cloud sync. Every scan is processed and stored on-device.
-- Works fully offline, including airplane mode.
+- No account or cloud sync. Optional app recommendations use aggregate view and open counts. Every scan is processed and stored on-device.
+- Scanning and PDF creation work in airplane mode.
 
 ## Support
 - [Support](https://getpaperlane.vercel.app/#support): email levin.schwab@gmx.de
