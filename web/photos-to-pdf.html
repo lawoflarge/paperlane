@@ -5,13 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Photos to PDF Free | JPG and PNG to PDF | Paperlane</title>
-  <meta name="description" content="Combine up to 12 photos into a PDF without uploading them. Reorder JPG, PNG or WebP images and save on Letter, A4 or photo-size pages. Free, with no watermark.">
+  <meta name="description" content="Combine up to 12 photos into an image-only PDF without uploading them. Reorder JPG, PNG or WebP images and save on Letter, A4 or photo-size pages. No watermark.">
   <link rel="canonical" href="https://getpaperlane.vercel.app/photos-to-pdf">
   <meta name="apple-itunes-app" content="app-id=6780053638, app-argument=https://getpaperlane.vercel.app/photos-to-pdf">
   <meta property="og:title" content="Turn your photos into one PDF">
-  <meta property="og:description" content="Choose your photos, put them in order and save a PDF. The photos stay in your browser.">
+  <meta property="og:description" content="Arrange up to 12 photos and save one image-only PDF. The photos stay in your browser.">
   <meta property="og:url" content="https://getpaperlane.vercel.app/photos-to-pdf">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://getpaperlane.vercel.app/samples/photos-to-pdf.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Paperlane turns up to 12 photos into an image-only PDF without uploading them or adding a watermark.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://getpaperlane.vercel.app/samples/photos-to-pdf.png">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/aso-tokens.css">
   <link rel="stylesheet" href="/styles.css">
@@ -29,7 +35,7 @@
       <div class="workbench">
         <div>
           <h1>Photos to <span class="accent">PDF</span></h1>
-          <p class="lede">Choose up to 12 photos. Put them in order and save one PDF without a watermark.</p>
+          <p class="lede">Arrange up to 12 photos and save one image-only PDF. Free, with no watermark.</p>
           <noscript>Enable JavaScript to make a PDF in this browser.</noscript>
           <div id="converter" hidden>
             <div class="drop" id="drop">
@@ -72,8 +78,9 @@
         <aside class="app-link" aria-labelledby="searchable">
           <img src="/apple-touch-icon.png" class="icon" width="58" height="58" alt="">
           <h2 id="searchable">Need a searchable PDF?</h2>
-          <p>Scan with Paperlane on iPhone or iPad. Find a receipt by the store name, even if it’s on the last page.</p>
-          <p class="price">Text recognition is free with ads.</p>
+          <p>Import a photo in Paperlane and tap Save. Your iPhone includes the words it recognizes in the PDF.</p>
+          <p class="price">Free with ads on iOS 17 or later.</p>
+          <p><a href="/searchable-pdf-ocr-iphone#paperlane">See the iPhone steps</a></p>
           <a class="aso-badge" href="https://apps.apple.com/app/id6780053638?pt=128877661&amp;ct=paperlane_pdf_web&amp;mt=8">
             <picture><source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg"><img src="/app-store-badge.svg" width="165" height="55" alt="Download Paperlane on the App Store"></picture>
           </a>
@@ -85,10 +92,10 @@
       </div>
       <section class="guide">
         <h2>Before you send your PDF</h2>
+        <p>Choose <strong>Try two sample pages</strong> to test the converter without your photos. Page 2 says “48 speckled mugs.” The browser saves those words as pixels. <a href="/searchable-pdf-ocr-iphone#check">Search for “speckled” in two matching PDFs</a> to see what a text layer changes.</p>
         <details><summary>Can I change the order?</summary><p>Use the arrows next to a page to move it. Each photo becomes one page. Remove a page or clear the list without changing your original photos.</p></details>
         <details><summary>Which page size should I use?</summary><p>Fit each photo keeps the image’s proportions. Choose US Letter or A4 for printing. Wide photos get landscape pages. The converter fits the full image and leaves white space where needed.</p></details>
-        <details><summary>Can I use a photo from an iPhone?</summary><p>Yes. HEIC also works when your browser can open it. If it can’t, choose a JPG or PNG. Images are converted to JPEG at up to 2,200 pixels on the longer side. Check small text before sending.</p></details>
-        <details><summary>Can I search the finished PDF?</summary><p>The browser makes an image-based PDF. For text you can find and select, <a href="/searchable-pdf-ocr-iphone">scan with on-device text recognition</a> in Paperlane.</p></details>
+        <details><summary>Can I use a photo from an iPhone?</summary><p>Yes. HEIC and HEIF work when your browser can open them. Otherwise, choose a JPG or PNG. Each photo can be up to 25 MB and 80 megapixels. The converter saves each page as a JPEG at up to 2,200 pixels on the longer side. Check small text before sending.</p></details>
         <details><summary>Where are the files saved?</summary><p>Your browser saves the PDF to your downloads or opens it for sharing. If a preview opens on iPhone, use Share and Save to Files. Clearing this page removes the working copy. Any PDF you downloaded stays where you saved it.</p></details>
       </section>
     </main>
