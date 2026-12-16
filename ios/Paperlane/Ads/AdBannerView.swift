@@ -6,17 +6,23 @@ struct AdBannerView: View {
     static let testBannerUnit = "ca-app-pub-3940256099942544/2934735716"        // Google test
     static let releaseBannerUnit = "ca-app-pub-6563643868702361/9971076515"
     @State private var width: CGFloat = 0
+
     var body: some View {
-        ZStack {
-            if width > 0 {
-                let adSize = currentOrientationAnchoredAdaptiveBanner(width: width)
-                BannerViewContainer(adSize: adSize).frame(height: adSize.size.height)
+        let size = width > 0 ? currentOrientationAnchoredAdaptiveBanner(width: width) : nil
+        // Measure the available space independently of the UIKit banner's intrinsic width.
+        Color.clear
+            .frame(maxWidth: .infinity)
+            .frame(height: size?.size.height ?? 0)
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.size.width.rounded(.down)
+            } action: { width = $0 }
+            .overlay {
+                if let size {
+                    BannerViewContainer(adSize: size)
+                        .frame(width: width, height: size.size.height)
+                }
             }
-        }
-        .frame(maxWidth: .infinity)
-        .background { GeometryReader { geo in Color.clear
-            .onAppear { width = geo.size.width }
-            .onChange(of: geo.size.width) { _, w in width = w } } }
+            .clipped()
     }
 }
 private struct BannerViewContainer: UIViewRepresentable {

@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 import UIKit
+import PDFKit
 
 /// SwiftData-backed library CRUD. `@MainActor` because `ModelContext` is not Sendable.
 /// Pairs the metadata model with on-disk PDF bytes via `DocumentFileStore`.
@@ -21,7 +22,9 @@ struct DocumentStore {
         pdfData: Data,
         pageCount: Int,
         createdAt: Date = .now,
-        ocrText: String = ""
+        ocrText: String = "",
+        folderID: UUID? = nil,
+        tags: [String] = []
     ) throws -> ScannedDocument {
         let fileName = "\(UUID().uuidString).pdf"
         try files.write(pdfData, fileName: fileName)
@@ -31,10 +34,18 @@ struct DocumentStore {
             pageCount: pageCount,
             fileName: fileName,
             fileSizeBytes: pdfData.count,
-            ocrText: ocrText
+            ocrText: ocrText,
+            folderID: folderID,
+            tags: tags
         )
         context.insert(doc)
-        try context.save()
+        do {
+            try context.save()
+        } catch {
+            context.delete(doc)
+            try? files.delete(fileName: fileName)
+            throw error
+        }
         return doc
     }
 
@@ -80,17 +91,14 @@ struct DocumentStore {
     @discardableResult
     func duplicate(_ doc: ScannedDocument) throws -> ScannedDocument {
         let data = try files.read(fileName: doc.fileName)
-        let fileName = "\(UUID().uuidString).pdf"
-        try files.write(data, fileName: fileName)
-        let copy = ScannedDocument(
+        return try save(
             title: "Copy of \(doc.title)",
+            pdfData: data,
             pageCount: doc.pageCount,
-            fileName: fileName,
-            fileSizeBytes: data.count
+            ocrText: PDFDocument(data: data)?.string ?? "",
+            folderID: doc.folderID,
+            tags: doc.tags
         )
-        context.insert(copy)
-        try context.save()
-        return copy
     }
 
     /// Rotate every page of a document 90° clockwise, in place (free).
@@ -102,13 +110,28 @@ struct DocumentStore {
         try context.save()
     }
 
-    /// Replace a document's PDF bytes in place after a page edit (reorder/delete/
-    /// append) and update its page count + size (free).
+    /// Keep the old file until its replacement and current text index are persisted.
     func replace(_ doc: ScannedDocument, withData data: Data, pageCount: Int) throws {
-        try files.write(data, fileName: doc.fileName)
+        guard let pdf = PDFDocument(data: data), !pdf.isLocked,
+              pageCount > 0, pdf.pageCount == pageCount else { throw CocoaError(.fileReadCorruptFile) }
+        let old = (name: doc.fileName, pages: doc.pageCount, size: doc.fileSizeBytes, text: doc.ocrText)
+        let newFile = "\(UUID().uuidString).pdf"
+        try files.write(data, fileName: newFile)
+        doc.fileName = newFile
         doc.pageCount = pageCount
         doc.fileSizeBytes = data.count
-        try context.save()
+        doc.ocrText = pdf.string ?? ""
+        do {
+            try context.save()
+        } catch {
+            doc.fileName = old.name
+            doc.pageCount = old.pages
+            doc.fileSizeBytes = old.size
+            doc.ocrText = old.text
+            try? files.delete(fileName: newFile)
+            throw error
+        }
+        try? files.delete(fileName: old.name)
     }
 
     /// Assign (or clear) a document's folder (free organisation).

@@ -1,70 +1,78 @@
 import SwiftUI
 
-/// One-time welcome that states the wedge plainly — the highest-ROI positioning
-/// move (no account / no watermark / no subscription / 100% on-device). Free.
 struct FirstRunView: View {
-    @Environment(\.dismiss) private var dismiss
+    enum Action { case scan, photos }
 
-    private let promises: [(icon: String, title: String, subtitle: String)] = [
-        ("person.crop.circle.badge.xmark", "No account", "Start scanning instantly — no sign-up, ever."),
-        ("seal", "No watermark", "Clean PDFs you can actually use and share."),
-        ("infinity", "No subscription", "Pay once for Pro, or stay free forever."),
-        ("lock.shield", "100% on-device", "Your documents never leave your phone.")
-    ]
+    @Environment(\.dismiss) private var dismiss
+    let onChoose: (Action) -> Void
 
     var body: some View {
-        ZStack {
-            PaperTheme.surface.ignoresSafeArea().paperGrain()
-            VStack(spacing: 0) {
-                Spacer()
-                Image(systemName: "doc.text.viewfinder")
-                    .font(.system(size: 52, weight: .light))
+        VStack(spacing: 8) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    Image(systemName: "doc.text.viewfinder")
+                        .font(.system(size: 44, weight: .light))
+                        .foregroundStyle(PaperTheme.accent)
+                    Text("Make a searchable PDF")
+                        .font(.serif(34, .bold))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    feature("doc.on.doc", "One file, in order",
+                            "Scan a stack or choose up to \(PhotoImport.limit) photos. Crop and arrange the pages before saving.")
+                    feature("magnifyingglass", "Find it again",
+                            "Search for a word inside a scan, even if you forgot the file name.")
+                    feature("lock.shield", "On your device",
+                            "Paperlane recognizes text on your device. No account or watermark.")
+                    Text("Free with ads. Pro is an optional one-time purchase.")
+                        .font(.footnote)
+                        .foregroundStyle(PaperTheme.inkSecondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 28)
+                .padding(.vertical, 32)
+            }
+            Button { choose(.scan) } label: {
+                Label("Scan with camera", systemImage: "viewfinder")
+                    .font(.headline)
+                    .foregroundStyle(PaperTheme.scanButtonGlyph)
+                    .frame(maxWidth: .infinity, minHeight: 56)
+                    .background(RoundedRectangle(cornerRadius: 18).fill(PaperTheme.accent))
+            }
+            .buttonStyle(InkPressButtonStyle())
+            Button { choose(.photos) } label: {
+                Label("Photos to PDF", systemImage: "photo.on.rectangle")
+                    .font(.headline)
                     .foregroundStyle(PaperTheme.accent)
-                Text("Welcome to Paperlane")
-                    .font(.serif(30, .bold))
-                    .foregroundStyle(PaperTheme.inkPrimary)
-                    .padding(.top, 14)
-                Text("The free, private document scanner.")
-                    .font(.system(size: 16))
-                    .foregroundStyle(PaperTheme.inkSecondary)
-                    .padding(.top, 4)
+                    .frame(maxWidth: .infinity, minHeight: 52)
+                    .background(PaperTheme.accentWash, in: RoundedRectangle(cornerRadius: 18))
+            }
+            Button("Open library") { dismiss() }
+                .font(.subheadline)
+                .foregroundStyle(PaperTheme.inkSecondary)
+                .frame(minHeight: 44)
+        }
+        .padding(.horizontal, 24)
+        .padding(.bottom, 12)
+        .foregroundStyle(PaperTheme.inkPrimary)
+        .background(PaperTheme.surface.ignoresSafeArea().paperGrain())
+    }
 
-                VStack(spacing: 18) {
-                    ForEach(promises, id: \.title) { promise in
-                        HStack(spacing: 14) {
-                            Image(systemName: promise.icon)
-                                .font(.system(size: 22))
-                                .foregroundStyle(PaperTheme.accent)
-                                .frame(width: 34)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(promise.title)
-                                    .font(.system(size: 16, weight: .semibold))
-                                    .foregroundStyle(PaperTheme.inkPrimary)
-                                Text(promise.subtitle)
-                                    .font(.system(size: 13))
-                                    .foregroundStyle(PaperTheme.inkSecondary)
-                            }
-                            Spacer()
-                        }
-                    }
-                }
-                .padding(.horizontal, 32)
-                .padding(.top, 32)
+    private func choose(_ action: Action) {
+        onChoose(action)
+        dismiss()
+    }
 
-                Spacer()
-
-                Button { dismiss() } label: {
-                    Text("Start scanning")
-                        .font(.system(size: 18, weight: .semibold, design: .rounded))
-                        .foregroundStyle(PaperTheme.scanButtonGlyph)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 56)
-                        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(PaperTheme.accent))
-                }
-                .buttonStyle(InkPressButtonStyle())
-                .padding(.horizontal, 24)
-                .padding(.bottom, 24)
+    private func feature(_ symbol: String, _ title: String, _ detail: String) -> some View {
+        HStack(alignment: .top, spacing: 14) {
+            Image(systemName: symbol)
+                .font(.title3)
+                .foregroundStyle(PaperTheme.accent)
+                .frame(width: 26)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title).font(.headline)
+                Text(detail).font(.subheadline).foregroundStyle(PaperTheme.inkSecondary)
             }
         }
+        .accessibilityElement(children: .combine)
     }
 }

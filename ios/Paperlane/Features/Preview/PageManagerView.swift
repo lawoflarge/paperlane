@@ -13,6 +13,7 @@ struct PageManagerView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var pages: [UIImage] = []
     @State private var photoItem: PhotosPickerItem?
+    @State private var editFailed = false
 
     var body: some View {
         NavigationStack {
@@ -47,8 +48,22 @@ struct PageManagerView: View {
                 }
             }
             .onAppear(perform: loadThumbnails)
-            .onChange(of: photoItem) { _, item in addPage(item) }
+            .disabled(photoItem != nil)
+            .overlay {
+                if photoItem != nil {
+                    ProgressView("Adding page…")
+                        .padding(20)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                }
+            }
+            .task(id: photoItem) { await addPage() }
+            .alert("Couldn’t update the PDF", isPresented: $editFailed) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Your last saved version is unchanged. Check storage and try again.")
+            }
         }
+        .interactiveDismissDisabled(photoItem != nil)
     }
 
     private func loadThumbnails() {
@@ -59,40 +74,47 @@ struct PageManagerView: View {
     }
 
     private func move(from source: IndexSet, to destination: Int) {
-        guard let from = source.first,
-              let data = try? files.read(fileName: document.fileName) else { return }
+        guard source.count == 1, let from = source.first,
+              let data = try? files.read(fileName: document.fileName) else { editFailed = true; return }
         let toIndex = from < destination ? destination - 1 : destination
         guard let newData = PDFPageEditor().reorder(data, from: from, to: toIndex),
-              let pdf = PDFDocument(data: newData) else { return }
-        persist(newData, pageCount: pdf.pageCount)
+              persist(newData, pageCount: pages.count) else { editFailed = true; return }
         pages.move(fromOffsets: source, toOffset: destination)
     }
 
     private func delete(_ offsets: IndexSet) {
-        guard let index = offsets.first,
+        guard pages.count > 1 else { return }
+        guard offsets.count == 1, let index = offsets.first,
               let data = try? files.read(fileName: document.fileName),
               let newData = PDFPageEditor().deletePage(data, at: index),
-              let pdf = PDFDocument(data: newData) else { return }
-        persist(newData, pageCount: pdf.pageCount)
+              persist(newData, pageCount: pages.count - 1) else { editFailed = true; return }
         pages.remove(atOffsets: offsets)
     }
 
-    private func addPage(_ item: PhotosPickerItem?) {
-        guard let item else { return }
-        Task {
-            guard let raw = try? await item.loadTransferable(type: Data.self),
-                  let image = UIImage(data: raw),
-                  let base = try? files.read(fileName: document.fileName) else { return }
-            let pageData = PDFAssembler().assemble(images: [image])
-            guard let newData = PDFPageEditor().append(pageData, to: base),
-                  let pdf = PDFDocument(data: newData) else { return }
-            persist(newData, pageCount: pdf.pageCount)
+    private func addPage() async {
+        guard let item = photoItem else { return }
+        defer { photoItem = nil }
+        do {
+            let images = try await PhotoImport.load([item])
+            let pageData = await Task.detached(priority: .userInitiated) {
+                OCRService().makeSearchablePDF(images: images)
+            }.value
+            try Task.checkCancellation()
+            let base = try files.read(fileName: document.fileName)
+            guard let data = PDFPageEditor().append(pageData, to: base),
+                  persist(data, pageCount: document.pageCount + 1) else { editFailed = true; return }
             loadThumbnails()
-            photoItem = nil
+        } catch {
+            if !Task.isCancelled { editFailed = true }
         }
     }
 
-    private func persist(_ data: Data, pageCount: Int) {
-        try? DocumentStore(context: context).replace(document, withData: data, pageCount: pageCount)
+    private func persist(_ data: Data, pageCount: Int) -> Bool {
+        do {
+            try DocumentStore(context: context, files: files).replace(document, withData: data, pageCount: pageCount)
+            return true
+        } catch {
+            return false
+        }
     }
 }
