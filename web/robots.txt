@@ -11,4 +11,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://getscanlite.vercel.app/sitemap.xml
+Sitemap: https://getpaperlane.vercel.app/sitemap.xml
