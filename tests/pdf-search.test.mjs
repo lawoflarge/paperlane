@@ -42,3 +42,33 @@ test('the converter links to a static search test with both PDFs and the source 
   assert.match(check, /0 matches/)
   assert.match(check, /1 match/)
 })
+
+test('the app guide distinguishes a photo batch, an extra page and a paid PDF merge', async () => {
+  const guide = await readFile(file('searchable-pdf-ocr-iphone.html'), 'utf8')
+  const steps = guide.match(/<section id="paperlane"[^>]*>([\s\S]*?)<\/section>/)[1]
+  assert.match(steps, /Photos to PDF[\s\S]*up to 12 photos/i)
+  assert.match(steps, /Crop[\s\S]*Move page earlier[\s\S]*Move page later[\s\S]*Remove page[\s\S]*Save/)
+  assert.match(steps, /Manage pages[\s\S]*Add page[\s\S]*recogniz/)
+  assert.match(steps, /Combine PDFs[\s\S]*Pro/)
+  assert.doesNotMatch(guide, /save each photo separately|without recognizing its text/)
+  const converter = await readFile(file('photos-to-pdf.html'), 'utf8')
+  assert.match(converter, /image-only PDF/)
+  assert.match(converter, /href="\/searchable-pdf-ocr-iphone#paperlane"/)
+})
+
+test('visible questions match the structured FAQ, including the free photo workflow', async () => {
+  const home = await readFile(file('index.html'), 'utf8')
+  const faq = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(([, json]) => JSON.parse(json)).find(data => data['@type'] === 'FAQPage')
+  const visible = [...home.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/g)]
+    .map(([, question, answer]) => [question, answer])
+  assert.deepEqual(visible, faq.mainEntity.map(q => [q.name, q.acceptedAnswer.text]))
+  assert.ok(visible.some(([, a]) => /Photos to PDF/.test(a) && /12 photos/.test(a) && /free/i.test(a)))
+})
+
+test('product terms and pricing include searchable PDFs in the free app', async () => {
+  const terms = await readFile(file('terms/index.html'), 'utf8')
+  const pricing = await readFile(file('pricing.md'), 'utf8')
+  assert.match(terms, /searchable PDF[^.]*free/i)
+  assert.match(pricing.split('## Paperlane Pro')[0], /12 photos/)
+})
