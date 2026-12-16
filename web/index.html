@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Scan Documents to PDF on iPhone | Paperlane</title>
-  <meta name="description" content="Free iPhone document scanner. Automatic edge detection, real multi page PDFs, and a searchable text layer on every scan. No watermark, no account, no subscription." />
+  <meta name="description" content="Scan documents or combine up to 12 photos at a time into a searchable PDF on iPhone and iPad. Free on-device OCR, no watermark, no account or subscription." />
   <meta property="og:title" content="Paperlane: scan documents to PDF on iPhone" />
-  <meta property="og:description" content="A free iPhone scanner that writes real, searchable PDFs on the device. No watermark, no account, no subscription." />
+  <meta property="og:description" content="Scan a stack of pages or turn photos into one searchable PDF. Find a receipt by a word printed on it. Free with ads on iPhone and iPad." />
   <link rel="stylesheet" href="/aso-tokens.css" />
   <link rel="stylesheet" href="/styles.css" />
   <script type="application/ld+json">
@@ -19,7 +19,15 @@
         "name": "Is there a free way to scan documents to PDF on iPhone?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Paperlane scans to real, multi page PDFs for free, with no watermark, no page cap and no account. Edge detection and perspective correction come from Apple VisionKit, the same engine behind the system scanner. A one time Paperlane Pro purchase adds a toolkit on top, but scanning and PDF export stay free."
+          "text": "Yes. Tap Scan in Paperlane, capture your pages and tap Save. The app detects page edges, corrects perspective and creates one PDF without a watermark. Scanning and sharing are free with ads. No account is required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I turn several photos into one searchable PDF for free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In Paperlane 2.2, tap Photos to PDF, choose up to 12 photos in order, review the pages and tap Save. The app adds the words it recognizes to one PDF for free. To add another photo, open the saved document and choose Manage pages, then Add page. Combining separate saved PDFs requires Pro."
         }
       },
       {
@@ -27,7 +35,7 @@
         "name": "Does Paperlane put a watermark on my PDFs?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. No tier of Paperlane stamps anything onto a page. Every scan exports as a clean multi page PDF that opens, prints and shares anywhere. The free version is paid for by ads inside the app instead, so the file you send carries no advertising and no branding."
+          "text": "No. Paperlane exports PDFs without a watermark. Ads appear in the free app and stay out of the files you share."
         }
       },
       {
@@ -35,7 +43,7 @@
         "name": "Does Paperlane show ads?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The free version does. There is a banner at the bottom of the library, and a full screen ad can appear when you close a document, never in your first session and never more often than once every three minutes. Google's consent form asks you before the first ad loads, and you can change that answer later under Ad privacy in the settings. The ads never see your documents. Paperlane Pro removes all advertising."
+          "text": "Yes. The free version can show a library banner and an occasional full-screen ad when you close a document. Google shows a consent form when required. When available, open Settings and tap Ad privacy options to review your choices. Paperlane Pro removes ads."
         }
       },
       {
@@ -43,7 +51,7 @@
         "name": "How much does Paperlane cost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Downloading and scanning are free. Paperlane Pro is a single purchase of $4.99 in the United States, priced in local currency elsewhere. It is a non subscription, non consumable in app purchase, so it does not renew, and it restores on any iPhone signed in to the same Apple ID."
+          "text": "Scanning and searchable PDF export are free. Paperlane Pro costs $4.99 once in the United States. Check the App Store for your local price. You can restore the purchase on devices signed in to the same Apple Account."
         }
       },
       {
@@ -51,7 +59,7 @@
         "name": "Are my scans uploaded anywhere?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Paperlane keeps your scans in a local library. Scanning, text recognition, and PDF creation work offline. Ads and optional app recommendations use online services. The recommendation service counts views and opens without receiving your documents."
+          "text": "Paperlane stores your scans locally and does not upload them to our servers. You choose when to share or export a copy. Ads and optional app recommendations use online services without receiving your scans or recognized text."
         }
       },
       {
@@ -59,7 +67,7 @@
         "name": "Are the PDFs searchable?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, and that part is free. When a scan is saved, Apple's on device Vision framework reads the pages and writes an invisible text layer into the PDF, so search and text selection work in any PDF reader. Library search reads that text too, which means a word from inside a document finds the document."
+          "text": "Yes. The app uses Apple Vision to add the printed words it recognizes to the PDF. You can search those words in the Paperlane library or in a PDF reader that supports text search. Faint or handwritten text can be missed."
         }
       },
       {
@@ -67,7 +75,7 @@
         "name": "Can I get the text out as a file?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, with Paperlane Pro. It can copy the recognized text, export it as a .txt file, or export it as a .docx that opens in Word and Pages. The recognition itself already happened on the device when you saved the scan."
+          "text": "Yes. Paperlane Pro lets you copy recognized text and export it as a .txt or .docx file. You can search the PDF itself for free."
         }
       },
       {
@@ -75,7 +83,7 @@
         "name": "Does it work without an internet connection?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Scanning, recognition, PDF creation, search and export all run offline. An internet connection is only needed to load ads in the free version and to complete a purchase."
+          "text": "Yes. You can scan, recognize text and search local documents offline. Ads, optional app recommendations and purchases use an internet connection. Photos stored only in iCloud may need to download first."
         }
       }
     ]
@@ -105,7 +113,9 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Paperlane: Scan to PDF",
-  "operatingSystem": "iOS 17.0 or later",
+  "operatingSystem": "iOS 17 or iPadOS 17 or later",
+  "inLanguage": "en",
+  "description": "Scan paper or import up to 12 photos at a time, reorder pages and export searchable PDFs for free with ads.",
   "applicationCategory": "BusinessApplication",
   "url": "https://getpaperlane.vercel.app",
   "installUrl": "https://apps.apple.com/app/id6780053638?ct=schema&mt=8",
@@ -118,15 +128,10 @@
     "availability": "https://schema.org/InStock"
   },
   "publisher": {
-    "@type": "Organization",
+    "@type": "Person",
     "name": "Levin David Schwab"
   },
-  "screenshot": [
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/07/a4/fb/07a4fbcc-2fd8-178f-4c24-a3b61f16632e/01.png/320x480bb.jpg",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/48/31/e3/4831e3d8-6d8c-7e91-ef82-e0d73355caac/02.png/320x480bb.jpg",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/74/92/64/749264f6-f57d-f424-5788-388ec953c55b/03.png/320x480bb.jpg",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3f/10/11/3f101138-6cf0-12cc-6c49-62fa882f2872/04.png/320x480bb.jpg"
-  ]
+  "screenshot": "https://getpaperlane.vercel.app/shots/photos-to-pdf.jpg"
 }
 </script>
 <!-- aso:head:end -->
@@ -143,55 +148,53 @@
 <section class="hero">
   <div class="hero-grid">
     <div>
-      <span class="eyebrow">Free iPhone app &middot; iOS 17 or later</span>
-      <h1>Scan Documents to PDF<br>on <span class="accent">iPhone</span></h1>
-      <p class="lede">Scan a stack of pages with your iPhone. Save them as one searchable PDF without a watermark or page limit.</p>
-      <div class="cta-row"><a class="aso-badge" href="https://apps.apple.com/app/id6780053638?ct=hero&amp;mt=8&amp;pt=128877661" data-aso-cta="hero"><picture><source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg"><img src="/app-store-badge.svg" width="165" height="55" alt="Download Paperlane on the App Store"></picture></a><p class="meta">Free to download. Paperlane Pro is a one time $4.99 unlock.</p></div>
-      <p class="rating">Free with ads. Requires iOS 17 or later.</p>
-      <p>Already have photos? <a href="/photos-to-pdf">Make a PDF in your browser</a>.</p>
+      <span class="eyebrow">Free scanner for iPhone and iPad</span>
+      <h1>Scan to PDF.<br><span class="accent">Search every page.</span></h1>
+      <p class="lede">Scan a stack of pages or pick up to 12 photos at a time. Get one searchable PDF, free and without a watermark.</p>
+      <div class="cta-row"><a class="aso-badge" href="https://apps.apple.com/app/id6780053638?ct=hero&amp;mt=8&amp;pt=128877661" data-aso-cta="hero"><picture><source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg"><img src="/app-store-badge.svg" width="165" height="55" alt="Download Paperlane on the App Store"></picture></a><p class="meta">No account or subscription required.</p></div>
+      <p class="rating">Free with ads. Requires iOS or iPadOS 17 or later. English interface.</p>
+      <p><a href="#screens">See a three-page example</a> or <a href="/photos-to-pdf">create an image-only PDF in your browser</a>.</p>
       <ul class="tags">
-        <li>No watermark</li><li>No page cap</li><li>No account</li>
-        <li>No subscription</li><li>Scans stored locally</li>
+        <li>On-device text recognition</li><li>Local storage</li>
       </ul>
     </div>
     <div class="hero-shot">
-      <img src="/shots/01.webp" width="221" height="480" alt="The Paperlane library on iPhone, showing scanned invoices with a search field above them" loading="lazy" decoding="async">
+      <img class="photo-panel last" src="/shots/photos-to-pdf.jpg" width="212" height="452" alt="Paperlane finds a three-page document by the word stoneware in its inventory" fetchpriority="high" decoding="async">
     </div>
   </div>
 </section>
 <section id="what"><h2>What one scan actually produces</h2>
-<p>Hold the iPhone over a page. Apple VisionKit finds the edges and straightens the perspective, you pick a page mode, and the save writes a real multi page PDF. On the way in, the pages are read on the device, so the file you get back can be searched by the words printed on it.</p>
-<ul class="ledger"><li><span class="term">A real PDF</span><span class="detail">Multi page, correctly ordered, and readable in any PDF viewer. Not an image dressed up as a document, and never stamped with a watermark.</span></li><li><span class="term">A searchable text layer</span><span class="detail">Written on every scan, at no cost. The recognized words sit invisibly over the page image, so search and text selection work in Files, Preview, Mail and anywhere else.</span></li><li><span class="term">A name you did not type</span><span class="detail">The first line the app recognizes becomes the document name, with the date after it. A receipt usually names itself after the shop.</span></li><li><span class="term">A private file</span><span class="detail">It is written to a local library on the iPhone. Paperlane does not upload your scans.</span></li></ul>
-</section><section id="screens"><h2>The app, four screens in</h2>
-<p>Real screenshots from version 2.1.0, not mockups.</p>
+<p>Hold your iPhone or iPad over a page. Apple VisionKit detects the edges and straightens the picture. Check the corners, choose a filter and tap Save. Paperlane recognizes printed text on your device.</p>
+<ul class="ledger"><li><span class="term">One PDF</span><span class="detail">Each scan becomes one page in the order you choose. The exported file has no watermark.</span></li><li><span class="term">A searchable text layer</span><span class="detail">Recognized words sit over the page image as invisible text. <a href="/searchable-pdf-ocr-iphone#check">Try the same search in two sample PDFs</a> to see the difference.</span></li><li><span class="term">A name you did not type</span><span class="detail">Paperlane suggests a name from the first readable line and the date. You can rename it later.</span></li><li><span class="term">A private file</span><span class="detail">Your library stays on your device. You decide when to share or export a copy.</span></li></ul>
+</section><section id="screens"><h2>Three photos, one searchable PDF</h2>
+<p>See how a catalog cover, a schedule and an inventory become one document in Paperlane 2.2.</p>
 <div class="shots">
-  <figure class="shot"><img src="/shots/01.webp" width="221" height="480" alt="Paperlane library grid with scanned invoices, a search field, and a Scan button" loading="lazy" decoding="async"><figcaption>The library. Search reads the words inside the documents, not just the titles.</figcaption></figure>
-  <figure class="shot"><img src="/shots/02.webp" width="221" height="480" alt="A scanned invoice open in the Paperlane PDF viewer with share, rotate and page tools" loading="lazy" decoding="async"><figcaption>A finished PDF, with share, rotate, page tools and the Pro menu on top.</figcaption></figure>
-  <figure class="shot"><img src="/shots/03.webp" width="221" height="480" alt="The Paperlane sort menu, offering newest first, oldest first, name and largest first" loading="lazy" decoding="async"><figcaption>Sort by date, name or file size. Favourites stay pinned above the rest.</figcaption></figure>
-  <figure class="shot"><img src="/shots/04.webp" width="221" height="480" alt="The Paperlane review screen with page modes Original, Color, Gray, black and white, and Sharpen" loading="lazy" decoding="async"><figcaption>Review before saving. Five page modes and a manual crop.</figcaption></figure>
+  <figure class="shot"><img class="photo-panel first" src="/shots/photos-to-pdf.jpg" width="212" height="452" alt="Review scan showing the Spring collection cover as page 1 of 3" loading="lazy" decoding="async"><figcaption><strong>Choose the pages.</strong> Tap Photos to PDF and select up to 12 pictures in order.</figcaption></figure>
+  <figure class="shot"><img class="photo-panel" src="/shots/photos-to-pdf.jpg" width="212" height="452" alt="Crop, move and remove controls below the second page, Market day" loading="lazy" decoding="async"><figcaption><strong>Check the order.</strong> Crop a page, move it earlier or later, or remove a duplicate. Tap Save.</figcaption></figure>
+  <figure class="shot"><img class="photo-panel last" src="/shots/photos-to-pdf.jpg" width="212" height="452" alt="A search for stoneware finds the PDF by a word from page 3" loading="lazy" decoding="async"><figcaption><strong>Find it again.</strong> Search for “stoneware” from the inventory on page three. The entire PDF appears.</figcaption></figure>
 </div>
 </section><section id="features"><h2>Five things it does well</h2>
-<ul class="ledger"><li><span class="term">One tap to the camera</span><span class="detail">The scan button is the largest thing on the home screen. VisionKit captures page after page in one session, so a ten page contract is one document, not ten files.</span></li><li><span class="term">Recognition that costs nothing</span><span class="detail">Text recognition runs with Apple's Vision framework on save, on every scan, on the free tier. Most scanner apps put this behind a trial.</span></li><li><span class="term">A library you can actually search</span><span class="detail">Type a supplier name, an invoice number or a word from the body text. Search looks through the recognized text of every document, and folders and favourites keep the rest in order.</span></li><li><span class="term">It works with the network off</span><span class="detail">There is no sign in, no sync and no upload step that can fail. Scanning works in airplane mode. Ads and recommendations need a connection.</span></li><li><span class="term">A one time toolkit on top</span><span class="detail">Paperlane Pro adds text export to .txt and Word, JPG and PNG export, PDF compression, markup and signing, password protection, combining documents, and it removes the ads. One purchase, kept forever.</span></li></ul>
-<div class="cta-row"><a class="aso-badge" href="https://apps.apple.com/app/id6780053638?ct=features&amp;mt=8&amp;pt=128877661" data-aso-cta="features"><picture><source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg"><img src="/app-store-badge.svg" width="165" height="55" alt="Download Paperlane on the App Store" loading="lazy"></picture></a><p class="meta">Free to download. Paperlane Pro is a one time $4.99 unlock.</p></div>
-</section><section id="free-vs-pro"><h2>Exactly what is free and what is not</h2>
-<p>Nothing here is time limited and nothing expires. This is the whole line.</p>
+<ul class="ledger"><li><span class="term">One tap to the camera</span><span class="detail">Tap Scan to capture a whole contract in one session.</span></li><li><span class="term">Recognition that costs nothing</span><span class="detail">Apple Vision reads the text on each page when you tap Save. Clear printed text works best.</span></li><li><span class="term">Search by printed text</span><span class="detail">Type a supplier name, an invoice number or a word from the body text. Search looks through the recognized text of every document, and folders and favorites keep the rest in order.</span></li><li><span class="term">It works with the network off</span><span class="detail">There is no sign in, no sync and no upload step that can fail. Scanning works in airplane mode. Ads and recommendations need a connection.</span></li><li><span class="term">One-time Pro upgrade</span><span class="detail">Paperlane Pro adds text export to .txt and Word, JPG and PNG export of the first page only, PDF compression, markup and signing, password protection, and merging saved PDFs. It also removes ads.</span></li></ul>
+<div class="cta-row"><a class="aso-badge" href="https://apps.apple.com/app/id6780053638?ct=features&amp;mt=8&amp;pt=128877661" data-aso-cta="features"><picture><source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg"><img src="/app-store-badge.svg" width="165" height="55" alt="Download Paperlane on the App Store" loading="lazy"></picture></a><p class="meta">Searchable PDF export is free. Pro is a one-time purchase.</p></div>
+</section><section id="free-vs-pro"><h2>Free scanning and optional Pro tools</h2>
+<p>Find text inside a PDF for free. Choose Pro to copy it into another app or save it as a text file.</p>
 <div class="plans">
   <div class="plan">
     <div class="amount">Free</div>
-    <div class="kicker">Forever, with ads</div>
+    <div class="kicker">With ads</div>
     <ul>
-      <li>Unlimited scans, no page cap</li>
+      <li>Unlimited camera scans</li>
       <li>Edge detection and perspective correction</li>
       <li>Page modes: Original, Color, Gray, B&amp;W, Sharpen</li>
       <li>Manual crop before saving</li>
-      <li>Searchable text layer on every scan</li>
+      <li>On-device OCR for searchable PDFs</li>
       <li>Automatic naming from the recognized text</li>
       <li>Full text search across the library</li>
-      <li>Folders, favourites, rename, duplicate, sort</li>
+      <li>Folders, favorites, rename, duplicate, sort</li>
       <li>Reorder, delete and add pages</li>
       <li>Rotate a whole document</li>
       <li>ID mode: front and back on one page</li>
-      <li>Import a photo from the photo library</li>
+      <li>Import up to 12 photos at a time into one searchable PDF</li>
       <li>Face ID or passcode lock on the library</li>
       <li>Share to any app, no watermark</li>
     </ul>
@@ -204,31 +207,41 @@
       <li>Export text as .txt</li>
       <li>Export text as .docx for Word</li>
       <li>Smart rename from the document content</li>
-      <li>Export a page as JPG or PNG</li>
+      <li>Export the first page only as JPG or PNG</li>
       <li>Compress a PDF, three levels</li>
       <li>Markup and sign a page</li>
       <li>Save a business card as a contact</li>
       <li>Password protect a PDF</li>
-      <li>Combine documents into one PDF</li>
+      <li>Combine separate saved PDFs into one file</li>
       <li>Removes all advertising</li>
     </ul>
   </div>
 </div>
-<p class="note"><strong>About the ads.</strong> The free version is supported by advertising from Google AdMob: a banner under the library, and a full screen ad that can appear when you close a document, never in your first session and never more often than once every three minutes. Google's consent form asks you before the first ad loads, and Ad privacy in the settings lets you change that answer later. The ads never receive your documents, because recognition and PDF creation never leave the phone. Paperlane Pro removes advertising entirely.</p>
+<p class="note"><strong>About the ads.</strong> The free app can show a library banner. After your first session, a full-screen ad may appear when you close a document, at most once every three minutes. Google shows its consent form when required. If available, use Ad privacy options in Settings to review your choices. Paperlane never sends your scans to Google. Pro removes ads.</p>
 </section><section id="uses"><h2>What people actually scan</h2>
-<ul class="guides"><li><a href="/scan-document-to-pdf-iphone">How to scan a document to PDF on iPhone</a><span class="why">The built in ways, the steps for each, and when a dedicated scanner earns its place.</span></li><li><a href="/free-pdf-scanner-app-iphone">A free PDF scanner app without a subscription</a><span class="why">The five ways a free scanner stops being free, and a sixty second test for any of them.</span></li><li><a href="/searchable-pdf-ocr-iphone">Searchable PDFs with on-device OCR</a><span class="why">What the invisible text layer is, how to check yours has one, and how to get the text out.</span></li><li><a href="/scan-receipts-iphone">Scan receipts and find them again</a><span class="why">A filing workflow for paper receipts, and an honest list of what this is not.</span></li><li><a href="/scan-id-card-to-pdf">Scan an ID card with both sides on one page</a><span class="why">The two capture flow that produces one page, and why it matters that it stays on the phone.</span></li><li><a href="/sign-pdf-iphone">How to sign a PDF on iPhone</a><span class="why">Apple Markup for free, scan and sign for paper, and what a drawn signature is not.</span></li><li><a href="/adobe-scan-alternative">An Adobe Scan alternative</a><span class="why">Where Adobe is the better tool, where an on-device scanner wins, and what you give up.</span></li><li><a href="/camscanner-alternative">A CamScanner alternative without a watermark</a><span class="why">Why free scanners watermark, and what a cloud scanner does that this one cannot.</span></li></ul>
+<ul class="guides"><li><a href="/scan-document-to-pdf-iphone">How to scan a document to PDF on iPhone</a><span class="why">The built in ways, the steps for each, and when a dedicated scanner earns its place.</span></li><li><a href="/free-pdf-scanner-app-iphone">A free PDF scanner app without a subscription</a><span class="why">The five ways a free scanner stops being free, and a sixty second test for any of them.</span></li><li><a href="/searchable-pdf-ocr-iphone">How to turn photos into a searchable PDF</a><span class="why">Choose photos, review pages, add a 13th photo and test whether the result is searchable.</span></li><li><a href="/scan-receipts-iphone">Scan receipts and find them again</a><span class="why">A filing workflow for paper receipts, and an honest list of what this is not.</span></li><li><a href="/scan-id-card-to-pdf">Scan an ID card with both sides on one page</a><span class="why">The two capture flow that produces one page, and why it matters that it stays on the phone.</span></li><li><a href="/sign-pdf-iphone">How to sign a PDF on iPhone</a><span class="why">Apple Markup for free, scan and sign for paper, and what a drawn signature is not.</span></li><li><a href="/adobe-scan-alternative">An Adobe Scan alternative</a><span class="why">Where Adobe is the better tool, where an on-device scanner wins, and what you give up.</span></li><li><a href="/camscanner-alternative">A CamScanner alternative without a watermark</a><span class="why">Why free scanners watermark, and what a cloud scanner does that this one cannot.</span></li></ul>
 </section><section id="pricing"><h2>Pricing, in one paragraph</h2>
 <p>The app is free. Paperlane Pro is $4.99 in the United States, once, and the App Store shows the local equivalent everywhere else. It is a non consumable in app purchase, so it never renews, and it restores on every iPhone signed in to the same Apple ID. There is no trial to forget about and no plan to cancel.</p>
 <div class="cta-row"><a class="aso-badge" href="https://apps.apple.com/app/id6780053638?ct=pricing&amp;mt=8&amp;pt=128877661" data-aso-cta="pricing"><picture><source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg"><img src="/app-store-badge.svg" width="165" height="55" alt="Download Paperlane on the App Store" loading="lazy"></picture></a><p class="meta">One purchase. No subscription, ever.</p></div>
-</section><section id="faq"><h2>Questions</h2><div class="faq"><details><summary>Is there a free way to scan documents to PDF on iPhone?</summary><p>Yes. Paperlane scans to real, multi page PDFs for free, with no watermark, no page cap and no account. Edge detection and perspective correction come from Apple VisionKit, the same engine behind the system scanner. A one time Paperlane Pro purchase adds a toolkit on top, but scanning and PDF export stay free.</p></details><details><summary>Does Paperlane put a watermark on my PDFs?</summary><p>No. No tier of Paperlane stamps anything onto a page. Every scan exports as a clean multi page PDF that opens, prints and shares anywhere. The free version is paid for by ads inside the app instead, so the file you send carries no advertising and no branding.</p></details><details><summary>Does Paperlane show ads?</summary><p>The free version does. There is a banner at the bottom of the library, and a full screen ad can appear when you close a document, never in your first session and never more often than once every three minutes. Google's consent form asks you before the first ad loads, and you can change that answer later under Ad privacy in the settings. The ads never see your documents. Paperlane Pro removes all advertising.</p></details><details><summary>How much does Paperlane cost?</summary><p>Downloading and scanning are free. Paperlane Pro is a single purchase of $4.99 in the United States, priced in local currency elsewhere. It is a non subscription, non consumable in app purchase, so it does not renew, and it restores on any iPhone signed in to the same Apple ID.</p></details><details><summary>Are my scans uploaded anywhere?</summary><p>No. Paperlane keeps your scans in a local library. Scanning, text recognition, and PDF creation work offline. Ads and optional app recommendations use online services. The recommendation service counts views and opens without receiving your documents.</p></details><details><summary>Are the PDFs searchable?</summary><p>Yes, and that part is free. When a scan is saved, Apple's on device Vision framework reads the pages and writes an invisible text layer into the PDF, so search and text selection work in any PDF reader. Library search reads that text too, which means a word from inside a document finds the document.</p></details><details><summary>Can I get the text out as a file?</summary><p>Yes, with Paperlane Pro. It can copy the recognized text, export it as a .txt file, or export it as a .docx that opens in Word and Pages. The recognition itself already happened on the device when you saved the scan.</p></details><details><summary>Does it work without an internet connection?</summary><p>Yes. Scanning, recognition, PDF creation, search and export all run offline. An internet connection is only needed to load ads in the free version and to complete a purchase.</p></details></div></section><section id="support"><h2>Support</h2>
+</section><section id="faq"><h2>Questions</h2><div class="faq">
+<details><summary>Is there a free way to scan documents to PDF on iPhone?</summary><p>Yes. Tap Scan in Paperlane, capture your pages and tap Save. The app detects page edges, corrects perspective and creates one PDF without a watermark. Scanning and sharing are free with ads. No account is required.</p></details>
+<details><summary>How can I turn several photos into one searchable PDF for free?</summary><p>In Paperlane 2.2, tap Photos to PDF, choose up to 12 photos in order, review the pages and tap Save. The app adds the words it recognizes to one PDF for free. To add another photo, open the saved document and choose Manage pages, then Add page. Combining separate saved PDFs requires Pro.</p></details>
+<details><summary>Does Paperlane put a watermark on my PDFs?</summary><p>No. Paperlane exports PDFs without a watermark. Ads appear in the free app and stay out of the files you share.</p></details>
+<details><summary>Does Paperlane show ads?</summary><p>Yes. The free version can show a library banner and an occasional full-screen ad when you close a document. Google shows a consent form when required. When available, open Settings and tap Ad privacy options to review your choices. Paperlane Pro removes ads.</p></details>
+<details><summary>How much does Paperlane cost?</summary><p>Scanning and searchable PDF export are free. Paperlane Pro costs $4.99 once in the United States. Check the App Store for your local price. You can restore the purchase on devices signed in to the same Apple Account.</p></details>
+<details><summary>Are my scans uploaded anywhere?</summary><p>Paperlane stores your scans locally and does not upload them to our servers. You choose when to share or export a copy. Ads and optional app recommendations use online services without receiving your scans or recognized text.</p></details>
+<details><summary>Are the PDFs searchable?</summary><p>Yes. The app uses Apple Vision to add the printed words it recognizes to the PDF. You can search those words in the Paperlane library or in a PDF reader that supports text search. Faint or handwritten text can be missed.</p></details>
+<details><summary>Can I get the text out as a file?</summary><p>Yes. Paperlane Pro lets you copy recognized text and export it as a .txt or .docx file. You can search the PDF itself for free.</p></details>
+<details><summary>Does it work without an internet connection?</summary><p>Yes. You can scan, recognize text and search local documents offline. Ads, optional app recommendations and purchases use an internet connection. Photos stored only in iCloud may need to download first.</p></details>
+</div></section><section id="support"><h2>Support</h2>
 <p>Bug reports, refund help and feature ideas all go to the same inbox, and a person reads them.</p>
 <p><a href="mailto:levin.schwab@gmx.de">levin.schwab@gmx.de</a></p>
-<p class="meta">Replies usually come within two business days. Naming your iPhone model and iOS version makes that faster.</p>
+<p class="meta">Replies usually come within two business days. Include your device model, system version and Paperlane version.</p>
 </section>
 <section id="get">
   <h2>Get Paperlane</h2>
   <p>Free on the App Store. Requires iOS 17.0 or later.</p>
-  <div class="cta-row"><a class="aso-badge" href="https://apps.apple.com/app/id6780053638?ct=bottom&amp;mt=8&amp;pt=128877661" data-aso-cta="bottom"><picture><source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg"><img src="/app-store-badge.svg" width="165" height="55" alt="Download Paperlane on the App Store" loading="lazy"></picture></a><p class="meta">Free to download. Paperlane Pro is a one time $4.99 unlock.</p></div>
+  <div class="cta-row"><a class="aso-badge" href="https://apps.apple.com/app/id6780053638?ct=bottom&amp;mt=8&amp;pt=128877661" data-aso-cta="bottom"><picture><source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg"><img src="/app-store-badge.svg" width="165" height="55" alt="Download Paperlane on the App Store" loading="lazy"></picture></a><p class="meta">Free to download. Pro costs $4.99 once in the US.</p></div>
 </section>
 
     </main>
@@ -239,7 +252,7 @@
     <div class="cols">
       <div>
         <p class="ftitle">Paperlane</p>
-        <p>A document scanner for iPhone that keeps every scan on the device. Free to scan and export PDFs, with a one time unlock for the rest.</p>
+        <p>Scan on iPhone and iPad. Paperlane recognizes text on your device. You choose when to share a PDF.</p>
       </div>
       <div>
         <p class="ftitle">Guides</p>
