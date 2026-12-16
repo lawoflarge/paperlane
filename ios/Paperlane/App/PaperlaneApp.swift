@@ -12,28 +12,35 @@ struct PaperlaneApp: App {
 
     var body: some Scene {
         WindowGroup {
-            Group {
-                if appLock.state == .locked {
-                    LockView()
-                } else {
-                    HomeView()
+            LibraryRoot()
+                .environment(iap)
+                .environment(appLock)
+                .environment(consent)
+                .environment(gate)
+                .environment(interstitial)
+                .task {
+                    await iap.start()
+                    await consent.refreshInformation()
+                    AdGate.bumpSession()
                 }
-            }
-            .environment(iap)
-            .environment(appLock)
-            .environment(consent)
-            .environment(gate)
-            .environment(interstitial)
-            .task {
-                await iap.start()
-                await consent.bootstrap()
-                AdGate.bumpSession()
-                if consent.canRequestAds && !iap.isPro { interstitial.preload() }
-            }
-            .onChange(of: scenePhase) { _, phase in
-                if phase == .background { appLock.lockIfEnabled() }
-            }
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .background { appLock.lockIfEnabled() }
+                }
         }
         .modelContainer(for: [ScannedDocument.self, Folder.self])
+    }
+}
+
+/// Keep a draft in memory for this window while the library is locked.
+private struct LibraryRoot: View {
+    @Environment(AppLock.self) private var appLock
+    @State private var batch: CapturedBatch?
+
+    var body: some View {
+        if appLock.state == .locked {
+            LockView()
+        } else {
+            HomeView(batch: $batch)
+        }
     }
 }

@@ -11,7 +11,7 @@ struct PaywallView: View {
     private let features: [(icon: String, text: String)] = [
         ("text.viewfinder", "Export text to .txt & Word (.docx)"),
         ("arrow.down.right.and.arrow.up.left", "Compress PDFs to email-friendly size"),
-        ("doc.on.doc", "Combine pages into one PDF"),
+        ("doc.on.doc", "Merge separate PDFs into one file"),
         ("photo", "Export pages as JPG or PNG"),
         ("lock", "Password-protect your PDFs")
     ]

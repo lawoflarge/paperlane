@@ -5,7 +5,10 @@ import UIKit
 struct IDCardComposer {
     func compose(front: UIImage, back: UIImage,
                  pageSize: CGSize = CGSize(width: 1240, height: 1754)) -> UIImage {
-        UIGraphicsImageRenderer(size: pageSize).image { ctx in
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        return UIGraphicsImageRenderer(size: pageSize, format: format).image { ctx in
             UIColor.white.setFill()
             ctx.fill(CGRect(origin: .zero, size: pageSize))
             let pad = pageSize.width * 0.06

@@ -9,6 +9,10 @@ struct HomeView: View {
     @Environment(\.modelContext) private var context
     @Environment(IAPManager.self) private var iap
     @Environment(ConsentManager.self) private var consent
+    @Environment(AppLock.self) private var appLock
+    @Environment(InterstitialAdManager.self) private var interstitial
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Query(sort: \ScannedDocument.createdAt, order: .reverse) private var documents: [ScannedDocument]
     @Query(sort: \Folder.createdAt) private var folders: [Folder]
 
@@ -20,16 +24,19 @@ struct HomeView: View {
     @State private var showPaywall = false
     @State private var sort: DocumentSort = .newest
     @State private var searchText = ""
-    @State private var batch: CapturedBatch?
-    @State private var photoItem: PhotosPickerItem?
+    @Binding var batch: CapturedBatch?
+    @State private var showPhotos = false
+    @State private var photoItems: [PhotosPickerItem] = []
+    @State private var scanError: String?
     @AppStorage("didSeeWelcomeV2") private var didSeeWelcome = false
     @State private var showWelcome = false
+    @State private var firstAction: FirstRunView.Action?
     @State private var selectedFolderID: UUID?
     @State private var creatingFolder = false
     @State private var newFolderName = ""
     @State private var showSettings = false
-    @State private var idCardMode = false
-    @State private var idFront: UIImage?
+    @State private var session = ScanSession.document
+    @State private var cameraResult = ScanSession.Result.canceled
 
     private let files = DocumentFileStore.defaultStore()
     private let columns = [GridItem(.adaptive(minimum: 150), spacing: 16)]
@@ -45,7 +52,17 @@ struct HomeView: View {
                         if documents.isEmpty {
                             emptyState
                         } else {
-                            searchField
+                            HStack(spacing: 4) {
+                                searchField
+                                sortMenu
+                                if documents.count >= 2 {
+                                    Button(action: combine) {
+                                        Image(systemName: "doc.on.doc").frame(width: 44, height: 44)
+                                    }
+                                    .accessibilityLabel("Merge PDFs")
+                                    .tint(PaperTheme.accent)
+                                }
+                            }
                             folderBar
                             if arranged.isEmpty {
                                 noMatchesState
@@ -81,8 +98,22 @@ struct HomeView: View {
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
-            .fullScreenCover(isPresented: $showScanner) {
-                DocumentScannerView { images in handleScan(images) }
+            .disabled(importing)
+            .overlay {
+                if importing {
+                    ZStack {
+                        Color.black.opacity(0.2).ignoresSafeArea()
+                        VStack(spacing: 16) {
+                            ProgressView("Preparing photos…")
+                            Button("Cancel") { photoItems = [] }
+                        }
+                        .padding(24)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                    }
+                }
+            }
+            .fullScreenCover(isPresented: $showScanner, onDismiss: finishScan) {
+                DocumentScannerView { cameraResult = $0 }
                     .ignoresSafeArea()
             }
             .sheet(item: $selected) { doc in
@@ -90,11 +121,37 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showMerge) { MergeView() }
             .sheet(isPresented: $showPaywall) { PaywallView() }
-            .sheet(item: $batch) { captured in ReviewScanView(images: captured.images) }
-            .onChange(of: photoItem) { _, item in loadPhoto(item) }
-            .sheet(isPresented: $showWelcome, onDismiss: { didSeeWelcome = true }) { FirstRunView() }
+            .sheet(item: CapturedBatch.presentation($batch, appLock: appLock)) { captured in
+                ReviewScanView(draft: captured) {
+                    if batch?.id == captured.id { batch = nil }
+                    searchText = ""
+                    selectedFolderID = nil
+                }
+            }
+            .photosPicker(isPresented: $showPhotos, selection: $photoItems,
+                          maxSelectionCount: PhotoImport.limit, selectionBehavior: .ordered, matching: .images)
+            .task(id: showPhotos ? [] : photoItems) { await loadPhotos() }
+            .alert("Paperlane", isPresented: Binding(
+                get: { scanError != nil }, set: { if !$0 { scanError = nil } }
+            )) {
+                Button("OK") { scanError = nil }
+            } message: {
+                Text(scanError ?? "")
+            }
+            .sheet(isPresented: $showWelcome, onDismiss: finishWelcome) {
+                FirstRunView { firstAction = $0 }
+            }
             .sheet(isPresented: $showSettings) { SettingsView() }
             .onAppear { if !didSeeWelcome { showWelcome = true } }
+            .task(id: libraryReadyForAds) {
+                guard libraryReadyForAds else { return }
+                // Give the departing sheet time to finish its dismissal animation.
+                try? await Task.sleep(for: .milliseconds(550))
+                guard !Task.isCancelled, libraryReadyForAds else { return }
+                if await consent.startAdsFromLibrary(whileAvailable: { libraryReadyForAds }), !iap.isPro {
+                    interstitial.preload()
+                }
+            }
             .alert("Rename document", isPresented: renameBinding) {
                 TextField("Name", text: $renameText)
                 Button("Save") { commitRename() }
@@ -108,40 +165,54 @@ struct HomeView: View {
         }
     }
 
+    private var libraryReadyForAds: Bool {
+        scenePhase == .active && appLock.state == .unlocked && didSeeWelcome && !showWelcome && !iap.isPro &&
+        consent.informationReady && !consent.canRequestAds && !Self.isScreenshotRun &&
+        !showPhotos && !importing && !showScanner && batch == nil && selected == nil &&
+        !showSettings && !showMerge && !showPaywall && !creatingFolder && renaming == nil && scanError == nil
+    }
+
     private var header: some View {
-        HStack(alignment: .firstTextBaseline) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Paperlane")
-                    .font(.serif(34, .bold))
-                    .foregroundStyle(PaperTheme.inkPrimary)
-                Text("\(documents.count) document\(documents.count == 1 ? "" : "s")")
-                    .font(.system(size: 13).monospacedDigit())
-                    .foregroundStyle(PaperTheme.inkSecondary)
-            }
-            Spacer()
-            HStack(spacing: 16) {
-                PhotosPicker(selection: $photoItem, matching: .images) {
-                    Image(systemName: "photo.badge.plus").font(.system(size: 16, weight: .semibold))
+        VStack(spacing: 16) {
+            HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Paperlane")
+                        .font(.serif(34, .bold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .foregroundStyle(PaperTheme.inkPrimary)
+                    Text("\(documents.count) document\(documents.count == 1 ? "" : "s")")
+                        .font(.system(size: 13).monospacedDigit())
+                        .foregroundStyle(PaperTheme.inkSecondary)
                 }
-                .tint(PaperTheme.accent)
+                Spacer(minLength: 0)
                 if !iap.isPro { proButton }
-                if !documents.isEmpty { sortMenu }
-                if documents.count >= 2 {
-                    Button { combine() } label: {
-                        Image(systemName: "doc.on.doc").font(.system(size: 16, weight: .semibold))
-                    }
-                    .tint(PaperTheme.accent)
-                }
-                Button { startIDCard() } label: {
-                    Image(systemName: "person.text.rectangle").font(.system(size: 16, weight: .semibold))
-                }
-                .tint(PaperTheme.accent)
                 Button { showSettings = true } label: {
-                    Image(systemName: "gearshape").font(.system(size: 16, weight: .semibold))
+                    Image(systemName: "gearshape").frame(width: 44, height: 44)
                 }
-                .tint(PaperTheme.accent)
+                .accessibilityLabel("Settings")
             }
+            let layout = typeSize >= .xxLarge
+                ? AnyLayout(VStackLayout(spacing: 8))
+                : AnyLayout(HStackLayout(spacing: 12))
+            layout {
+                Button { showPhotos = true } label: {
+                    Label("Photos to PDF", systemImage: "photo.on.rectangle")
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                        .background(PaperTheme.accentWash, in: RoundedRectangle(cornerRadius: 12))
+                }
+                .accessibilityHint("Select up to \(PhotoImport.limit) photos in order.")
+                Button(action: startIDCard) {
+                    Label("ID card", systemImage: "person.text.rectangle")
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                        .background(PaperTheme.accentWash, in: RoundedRectangle(cornerRadius: 12))
+                }
+                .accessibilityHint("Scan the front and back onto one page.")
+            }
+            .font(.subheadline.weight(.semibold))
+            .multilineTextAlignment(.center)
         }
+        .tint(PaperTheme.accent)
     }
 
     /// Always-visible entry to the Pro upgrade (even with zero documents) so the
@@ -150,6 +221,7 @@ struct HomeView: View {
         Button { showPaywall = true } label: {
             Label("Pro", systemImage: "crown.fill")
                 .font(.system(size: 14, weight: .semibold))
+                .frame(minWidth: 44, minHeight: 44)
         }
         .tint(PaperTheme.accent)
     }
@@ -162,8 +234,9 @@ struct HomeView: View {
                 }
             }
         } label: {
-            Image(systemName: "arrow.up.arrow.down.circle").font(.system(size: 16, weight: .semibold))
+            Image(systemName: "arrow.up.arrow.down.circle").frame(width: 44, height: 44)
         }
+        .accessibilityLabel("Sort documents")
         .tint(PaperTheme.accent)
     }
 
@@ -267,7 +340,7 @@ struct HomeView: View {
             Text("No documents yet")
                 .font(.serif(22, .semibold))
                 .foregroundStyle(PaperTheme.inkPrimary)
-            Text("Tap Scan to turn any page into a clean, searchable PDF.")
+            Text("Scan a page or choose up to \(PhotoImport.limit) photos to make one searchable PDF.")
                 .font(.system(size: 15))
                 .foregroundStyle(PaperTheme.inkSecondary)
                 .multilineTextAlignment(.center)
@@ -290,46 +363,62 @@ struct HomeView: View {
 
     // MARK: - Actions
 
+    private func finishWelcome() {
+        didSeeWelcome = true
+        switch firstAction {
+        case .scan: startScan()
+        case .photos: showPhotos = true
+        case nil: break
+        }
+        firstAction = nil
+    }
+
     private func startScan() {
+        cameraResult = .canceled
         #if targetEnvironment(simulator)
-        handleScan(Samples.pages())
+        cameraResult = .pages(Samples.pages())
+        finishScan()
         #else
+        guard DocumentScannerView.isSupported else {
+            session = .document
+            scanError = "The document camera is unavailable. Try Photos to PDF instead."
+            return
+        }
         showScanner = true
         #endif
     }
 
-    private func handleScan(_ images: [UIImage]) {
-        guard let first = images.first else { return }
-        if idCardMode {
-            if idFront == nil {
-                idFront = first          // captured the front; capture the back next
-                startScan()
-            } else if let front = idFront {
-                idCardMode = false
-                idFront = nil
-                batch = CapturedBatch(images: [IDCardComposer().compose(front: front, back: first)])
-            }
-            return
+    private func finishScan() {
+        let next = session.finish(cameraResult)
+        cameraResult = .canceled
+        switch next {
+        case .idle: break
+        case .captureBack: startScan()
+        case .review(let images): batch = CapturedBatch(images: images)
+        case .showError:
+            scanError = "The camera couldn’t finish scanning. Check camera access in Settings and try again."
         }
-        // Review & enhance before saving; the save then OCRs (free searchable layer).
-        batch = CapturedBatch(images: images)
     }
 
     private func startIDCard() {
-        idCardMode = true
-        idFront = nil
+        session = .cardFront
         startScan()
     }
 
-    private func loadPhoto(_ item: PhotosPickerItem?) {
-        guard let item else { return }
-        Task {
-            if let data = try? await item.loadTransferable(type: Data.self),
-               let image = UIImage(data: data) {
-                batch = CapturedBatch(images: [image])
-            }
-            photoItem = nil
+    private var importing: Bool { !showPhotos && !photoItems.isEmpty }
+
+    private func loadPhotos() async {
+        guard importing else { return }
+        let selected = photoItems
+        do {
+            let images = try await PhotoImport.load(selected)
+            guard !Task.isCancelled, selected == photoItems else { return }
+            batch = CapturedBatch(images: images)
+        } catch {
+            guard !Task.isCancelled, selected == photoItems else { return }
+            scanError = "At least one photo couldn’t be opened. No pages were saved. Check that each photo is available and try again."
         }
+        photoItems = []
     }
 
     private func combine() {
@@ -356,7 +445,11 @@ struct HomeView: View {
     }
 
     private func duplicate(_ doc: ScannedDocument) {
-        try? DocumentStore(context: context).duplicate(doc)
+        do {
+            _ = try DocumentStore(context: context).duplicate(doc)
+        } catch {
+            scanError = "Couldn’t copy this PDF. Check your available storage and try again."
+        }
     }
 
     private func rotate(_ doc: ScannedDocument) {
@@ -404,11 +497,4 @@ struct HomeView: View {
         }
         .buttonStyle(.plain)
     }
-}
-
-/// A freshly captured or imported batch awaiting review. Identifiable so it can
-/// drive a `.sheet(item:)` presentation.
-struct CapturedBatch: Identifiable {
-    let id = UUID()
-    let images: [UIImage]
 }

@@ -4,7 +4,8 @@ import VisionKit
 /// Native VisionKit document camera (auto edge-detect + perspective correction +
 /// multi-page). Device-only — the Simulator path injects fixtures instead.
 struct DocumentScannerView: UIViewControllerRepresentable {
-    var onComplete: ([UIImage]) -> Void
+    static var isSupported: Bool { VNDocumentCameraViewController.isSupported }
+    var onComplete: (ScanSession.Result) -> Void
     @Environment(\.dismiss) private var dismiss
 
     func makeUIViewController(context: Context) -> VNDocumentCameraViewController {
@@ -32,11 +33,12 @@ struct DocumentScannerView: UIViewControllerRepresentable {
             for index in 0..<scan.pageCount {
                 images.append(scan.imageOfPage(at: index))   // copy before dismiss
             }
-            parent.onComplete(images)
+            parent.onComplete(.pages(images))
             parent.dismiss()
         }
 
         func documentCameraViewControllerDidCancel(_ controller: VNDocumentCameraViewController) {
+            parent.onComplete(.canceled)
             parent.dismiss()
         }
 
@@ -44,6 +46,7 @@ struct DocumentScannerView: UIViewControllerRepresentable {
             _ controller: VNDocumentCameraViewController,
             didFailWithError error: Error
         ) {
+            parent.onComplete(.failed)
             parent.dismiss()
         }
     }

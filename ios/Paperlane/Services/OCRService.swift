@@ -16,23 +16,27 @@ struct OCRService {
 
     /// OCR every page once: draw the invisible selectable layer AND collect the
     /// recognized text. One Vision pass per page (no double work).
-    func makeSearchable(images: [UIImage]) -> SearchablePDF {
+    func makeSearchable(images: [UIImage], filter: ImageEnhancer.Mode = .original) -> SearchablePDF {
         precondition(!images.isEmpty, "Cannot OCR zero pages")
+        let enhancer = filter == .original ? nil : ImageEnhancer()
         let firstBounds = CGRect(origin: .zero, size: images[0].size)
         let renderer = UIGraphicsPDFRenderer(bounds: firstBounds)
         var collected: [String] = []
         let data = renderer.pdfData { ctx in
-            for image in images {
-                let pageRect = CGRect(origin: .zero, size: image.size)
-                ctx.beginPage(withBounds: pageRect, pageInfo: [:])
-                image.draw(in: pageRect)
-                if let cg = image.cgImage {
-                    let observations = recognize(cg)
-                    drawTextLayer(observations, pageSize: image.size)
-                    let pageText = observations
-                        .compactMap { $0.topCandidates(1).first?.string }
-                        .joined(separator: "\n")
-                    if !pageText.isEmpty { collected.append(pageText) }
+            for original in images {
+                autoreleasepool {
+                    let image = enhancer?.apply(filter, to: original) ?? original
+                    let pageRect = CGRect(origin: .zero, size: image.size)
+                    ctx.beginPage(withBounds: pageRect, pageInfo: [:])
+                    image.draw(in: pageRect)
+                    if let cg = image.cgImage {
+                        let observations = recognize(cg)
+                        drawTextLayer(observations, pageSize: image.size)
+                        let pageText = observations
+                            .compactMap { $0.topCandidates(1).first?.string }
+                            .joined(separator: "\n")
+                        if !pageText.isEmpty { collected.append(pageText) }
+                    }
                 }
             }
         }

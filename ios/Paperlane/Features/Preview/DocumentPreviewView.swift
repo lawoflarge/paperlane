@@ -24,6 +24,7 @@ struct DocumentPreviewView: View {
     @State private var password = ""
     @State private var showPages = false
     @State private var showMarkup = false
+    @State private var markupFailed = false
     @State private var markupImage: UIImage?
     @State private var showContact = false
     @State private var contactToSave: CNContact?
@@ -57,10 +58,17 @@ struct DocumentPreviewView: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showPages = true } label: { Image(systemName: "square.stack") }
+                        .accessibilityLabel("Manage pages")
                 }
                 ToolbarItem(placement: .topBarTrailing) { proMenu }
             }
             .tint(PaperTheme.accent)
+            .disabled(working)
+            .alert("Couldn’t save markup", isPresented: $markupFailed) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("The saved PDF is unchanged. Check your available storage and try again.")
+            }
             .sheet(isPresented: $showPages, onDismiss: { reloadToken = UUID() }) {
                 PageManagerView(document: document, files: files)
             }
@@ -83,6 +91,7 @@ struct DocumentPreviewView: View {
                 Button("Cancel", role: .cancel) {}
             }
         }
+        .interactiveDismissDisabled(working)
     }
 
     private var proMenu: some View {
@@ -176,14 +185,32 @@ struct DocumentPreviewView: View {
     }
 
     private func applyMarkup(_ flattened: UIImage) {
-        guard let data = try? files.read(fileName: document.fileName),
-              let pdf = PDFDocument(data: data), let newPage = PDFPage(image: flattened) else { return }
-        let index = markupPageIndex(in: pdf)
-        pdf.removePage(at: index)
-        pdf.insert(newPage, at: index)
-        guard let out = pdf.dataRepresentation() else { return }
-        try? DocumentStore(context: context).replace(document, withData: out, pageCount: pdf.pageCount)
-        reloadToken = UUID()
+        guard !working else { return }
+        working = true
+        let fileName = document.fileName
+        let pageIndex = currentPageIndex
+        Task {
+            defer { working = false }
+            let replacement = await Task.detached(priority: .userInitiated) {
+                OCRService().makeSearchablePDF(images: [flattened])
+            }.value
+            do {
+                let data = try files.read(fileName: fileName)
+                guard fileName == document.fileName, let pdf = PDFDocument(data: data), pdf.pageCount > 0,
+                      let page = PDFDocument(data: replacement)?.page(at: 0) else {
+                    markupFailed = true
+                    return
+                }
+                let index = min(max(pageIndex, 0), pdf.pageCount - 1)
+                pdf.removePage(at: index)
+                pdf.insert(page, at: index)
+                guard let out = pdf.dataRepresentation() else { markupFailed = true; return }
+                try DocumentStore(context: context, files: files).replace(document, withData: out, pageCount: pdf.pageCount)
+                reloadToken = UUID()
+            } catch {
+                markupFailed = true
+            }
+        }
     }
 
     /// The visible page, clamped into the document. Markup used to hard-code page 0,
@@ -243,6 +270,7 @@ private struct PDFKitView: UIViewRepresentable {
 
     func makeCoordinator() -> Coordinator { Coordinator(currentPage: $currentPage) }
 
+    @MainActor
     final class Coordinator: NSObject {
         private let currentPage: Binding<Int>
         init(currentPage: Binding<Int>) { self.currentPage = currentPage }
