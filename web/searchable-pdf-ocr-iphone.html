@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="referrer" content="strict-origin">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>How to Turn Photos Into a Searchable PDF on iPhone | Paperlane</title>
@@ -40,7 +41,7 @@
     <main id="main">
 
 <section class="hero">
-  <div class="hero-grid">
+  <div class="hero-grid with-phone">
     <div>
       <span class="eyebrow">iPhone guide</span>
       <h1>How to turn photos into a searchable PDF on iPhone</h1>
@@ -48,7 +49,12 @@
       <p><a href="#paperlane">See how to crop, reorder and add more pages</a> or <a href="#check">test two PDFs made from the same photo</a>. The test needs no installation or upload.</p>
       <div class="cta-row"><a class="aso-badge" href="https://apps.apple.com/app/id6780053638?ct=ocr-hero&amp;mt=8&amp;pt=128877661" data-aso-cta="ocr-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg"><img src="/app-store-badge.svg" width="165" height="55" alt="Download Paperlane on the App Store"></picture></a><p class="meta">Free with ads. Requires iOS 17 or later.</p></div>
     </div>
-    <div class="hero-shot"><img class="photo-panel first" src="/shots/photos-to-pdf.jpg" width="212" height="452" alt="Paperlane reviewing the first of three photos before saving one PDF" decoding="async"></div>
+    <figure class="folio">
+      <a class="full-shot" href="/shots/01.webp">
+        <img src="/shots/01-560.webp" srcset="/shots/01-560.webp 560w, /shots/01-840.webp 840w" sizes="(max-width: 767px) min(68vw, 264px), min(29vw, 270px)" width="1320" height="2868" alt="Paperlane reviewing the Spring collection cover as the first of three photos" fetchpriority="high" decoding="async">
+      </a>
+      <figcaption>Review scan · Page 1 of 3 · Open full size</figcaption>
+    </figure>
   </div>
 </section>
 <section id="check" aria-labelledby="check-title">
@@ -136,21 +142,6 @@
   </div>
 </footer>
 
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>

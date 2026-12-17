@@ -13,6 +13,7 @@
 - [Turn photos into a searchable PDF for free](https://getpaperlane.vercel.app/searchable-pdf-ocr-iphone#paperlane). In Paperlane 2.2, tap Photos to PDF, select up to 12 photos in order, review the corners and reorder or remove pages before saving. To add another photo later, open Manage pages and tap Add page.
 - Scans stay in the on-device library until you choose to share or export them.
 - The app recognizes clear printed text on the device for free. Search your library by file name or recognized text.
+- [Follow one document through Paperlane](https://getpaperlane.vercel.app/#screens). A search for “stoneware” on page three returns the whole PDF with its original cover.
 - Paperlane Pro is a one-time purchase that removes ads and adds text and Word export, smart rename, merging separate saved PDFs, JPG and PNG export of the first page only, compression, markup, signing, business card contact export and password protection.
 
 ## Browser tool
