@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="referrer" content="strict-origin">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Scan Receipts on iPhone and Find Them Again</title>
@@ -40,7 +41,7 @@
     <main id="main">
 
 <section class="hero">
-  <div class="hero-grid">
+  <div class="hero-grid with-phone">
     <div>
       <span class="eyebrow">Guide</span>
       <h1>Scan Receipts on iPhone and Find Them Again</h1>
@@ -48,7 +49,12 @@
       <p>Already have receipt photos? <a href="/searchable-pdf-ocr-iphone#paperlane">Choose up to 12 at a time for one searchable PDF</a> in Paperlane, or <a href="/photos-to-pdf">save an image-only PDF in your browser</a>.</p>
       <div class="cta-row"><a class="aso-badge" href="https://apps.apple.com/app/id6780053638?ct=receipts-hero&amp;mt=8&amp;pt=128877661" data-aso-cta="receipts-hero"><picture><source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg"><img src="/app-store-badge.svg" width="165" height="55" alt="Download Paperlane on the App Store"></picture></a><p class="meta">Free to download. Paperlane Pro is a one time $4.99 unlock.</p></div>
     </div>
-    <div class="hero-shot"><img src="/shots/03.webp" width="221" height="480" alt="The Paperlane sort menu over a library of scanned documents" loading="lazy" decoding="async"></div>
+    <figure class="folio">
+      <a class="full-shot" href="/shots/03.webp">
+        <img src="/shots/03-560.webp" srcset="/shots/03-560.webp 560w, /shots/03-840.webp 840w" sizes="(max-width: 767px) min(68vw, 264px), min(29vw, 270px)" width="1320" height="2868" alt="Paperlane’s library with an invoice and a separate three-page catalog" fetchpriority="high" decoding="async">
+      </a>
+      <figcaption>Two saved PDFs · Open full size</figcaption>
+    </figure>
   </div>
 </section>
 <section id="flow"><h2>The workflow</h2>
@@ -107,21 +113,6 @@
   </div>
 </footer>
 
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>

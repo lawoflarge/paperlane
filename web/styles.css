@@ -104,13 +104,58 @@ section:first-of-type { border-top: 0; }
 
 .hero { padding: 44px 0 46px; border-top: 0; }
 .hero-grid { display: grid; gap: 32px; align-items: start; }
+.hero-grid > * { min-width: 0; }
 .hero-shot { justify-self: start; }
 .hero-shot img { display: block; border: 1px solid var(--edge); border-radius: 18px; background: var(--card); }
 
-@media (min-width: 760px) {
+@media (min-width: 768px) {
   .hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 40px; }
+  .hero-grid > :only-child { grid-column: 1 / -1; max-width: var(--measure); }
   .hero-shot { justify-self: end; }
 }
+
+.studio h1 { font-size: clamp(35px, 6.35vw, 61px); letter-spacing: -.048em; line-height: 1.04; }
+.studio h1 em { font-weight: 500; }
+.studio .lede { max-width: 39ch; }
+.studio .cta-row + .rating { margin-bottom: 16px; }
+.with-phone { align-items: center; }
+.full-shot {
+  display: block; cursor: zoom-in; max-width: 100%; margin-inline: auto;
+  padding: 5px; border-radius: 15% / 7%;
+  background: linear-gradient(136deg, #b9b0a4, #29221c 14%, #504944 68%, #a89987);
+  box-shadow: 0 17px 30px -12px #33211352, 0 3px 5px #35210f2b, inset 0 1px #fff7;
+}
+.full-shot img { display: block; width: 100%; height: auto; border-radius: 14% / 6.5%; border: 2px solid #1a1816; }
+.full-shot:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+.folio {
+  position: relative; isolation: isolate; width: min(100%, 370px); justify-self: center;
+  padding-top: 22px; text-align: center;
+}
+.folio .full-shot { width: min(68vw, 264px); }
+.folio figcaption { margin-top: 28px; font: 500 .78rem/1.5 ui-monospace, monospace; color: var(--ink-2); }
+.folio::before, .folio::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  border-radius: 5px; box-shadow: 0 13px 34px -6px #3f240e30, 0 2px 3px #3f240e22;
+}
+.folio::before {
+  inset: 20% 13% 14% 1%; border-inline-start: 5px solid #b04028;
+  background: repeating-linear-gradient(transparent 0 23px, #233a7b26 23px 24px), #fff4d7;
+}
+.folio::after {
+  inset: 13% 1% 25% 18%;
+  background: repeating-linear-gradient(transparent 0 34px, #fff3 34px 35px), #193877;
+}
+@media (min-width: 768px) {
+  .hero-grid.with-phone { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .folio .full-shot { width: min(29vw, 270px); transform: perspective(1100px) rotateY(-11deg) rotateZ(5deg); }
+  .folio::before { transform: rotate(-8deg); }
+  .folio::after { right: 4%; transform: rotate(7deg); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .full-shot { transition: transform .38s cubic-bezier(.22, 1, .36, 1); }
+  .full-shot:is(:hover, :focus-visible) { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 .cta-row { margin-top: 26px; display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
 .cta-row .meta { margin-top: 0; }
@@ -128,22 +173,17 @@ section:first-of-type { border-top: 0; }
 
 /* ---------- screenshots ---------- */
 
-/* Three equal-width App Store panels share a single image. */
-.photo-panel { aspect-ratio: 318 / 678; object-fit: cover; }
-.photo-panel.first { object-position: left; }
-.photo-panel.last { object-position: right; }
-.shots { display: grid; gap: 22px; margin-top: 26px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-figure.shot { margin: 0; }
-figure.shot img {
-  display: block; width: 100%; max-width: 210px; height: auto;
-  border: 1px solid var(--edge); border-radius: 18px;
-  background: var(--card);
-}
-figure.shot figcaption { font-size: 14px; color: var(--ink-2); margin-top: 10px; max-width: 30ch; }
+.shots { display: grid; gap: 26px; margin: 32px 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shot .full-shot { width: 234px; }
+.shot figcaption { margin: 20px auto 0; max-width: 29ch; font-size: 16px; color: var(--ink-2); }
+.shot figcaption strong { display: block; color: var(--ink); margin-bottom: 6px; font: 700 1.2rem/1.2 var(--serif); }
+.demo-link { font-size: 16px; color: var(--ink-2); }
 @media (max-width: 600px) {
   .shots { grid-template-columns: 1fr; }
-  figure.shot { display: grid; grid-template-columns: 46% 1fr; gap: 16px; align-items: center; }
-  figure.shot figcaption { margin: 0; font-size: 16px; }
+  .shot { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 16px; align-items: center; }
+  .shot .full-shot { width: 220px; padding: 3px; }
+  .shot figcaption { margin: 0; line-height: 1.45; }
+  .studio { padding-top: 32px; }
 }
 
 /* ---------- ledger rows ---------- */
