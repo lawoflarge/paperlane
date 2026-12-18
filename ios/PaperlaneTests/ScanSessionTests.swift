@@ -6,6 +6,67 @@ import UniformTypeIdentifiers
 @testable import Paperlane
 
 struct ScanSessionTests {
+    @Test func onlyConfirmedSavesCountOnceAtDismissal() {
+        var review = ScanSaveReview.inactive
+        review.begin(sample: false)
+        let unconfirmed = review.finish(inLibrary: true, consentSettled: true)
+        #expect(!unconfirmed)
+        review.begin(sample: false)
+        review.confirmSave()
+        let saved = review.finish(inLibrary: true, consentSettled: true)
+        #expect(saved)
+        let repeated = review.finish(inLibrary: true, consentSettled: true)
+        #expect(!repeated)
+    }
+
+    @Test func samplesAndInterruptedSavesDoNotCount() {
+        var review = ScanSaveReview.inactive
+        review.begin(sample: true)
+        review.confirmSave()
+        let sample = review.finish(inLibrary: true, consentSettled: true)
+        #expect(!sample)
+        review.begin(sample: false)
+        review = .inactive
+        review.confirmSave()
+        let interrupted = review.finish(inLibrary: true, consentSettled: true)
+        #expect(!interrupted)
+    }
+
+    @Test func lockedOrBusyDismissalDoesNotCarryOver() {
+        var review = ScanSaveReview.inactive
+        review.begin(sample: false)
+        review.confirmSave()
+        let locked = review.finish(inLibrary: false, consentSettled: true)
+        #expect(!locked)
+        let stale = review.finish(inLibrary: true, consentSettled: true)
+        #expect(!stale)
+    }
+
+    @Test func eachSaveWaitsForItsOwnConsentAttemptRegardlessOfAdPermission() {
+        var review = ScanSaveReview.inactive
+        for _ in 0..<2 {
+            review.begin(sample: false)
+            review.confirmSave()
+            let waiting = review.finish(inLibrary: true, consentSettled: false)
+            #expect(!waiting)
+            let confirmed = review.finish(inLibrary: true, consentSettled: true)
+            #expect(confirmed)
+            let repeated = review.finish(inLibrary: true, consentSettled: true)
+            #expect(!repeated)
+        }
+    }
+
+    @Test func interruptionDuringConsentDropsThePendingRequest() {
+        var review = ScanSaveReview.inactive
+        review.begin(sample: false)
+        review.confirmSave()
+        let waiting = review.finish(inLibrary: true, consentSettled: false)
+        #expect(!waiting)
+        review.cancelPending()
+        let canceled = review.finish(inLibrary: true, consentSettled: true)
+        #expect(!canceled)
+    }
+
     private func page(_ text: String) -> UIImage {
         ImageFixtures.page(text, size: CGSize(width: 480, height: 220))
     }

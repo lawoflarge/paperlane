@@ -1,5 +1,6 @@
 import SwiftUI
 import CrossPromotionUI
+import StoreReviewSupport
 
 /// Settings: privacy app-lock toggle, Pro status / restore, and the wedge footer.
 struct SettingsView: View {
@@ -33,6 +34,11 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    if let url = writeReviewURL(appID: 6780053638) {
+                        Link(destination: url) {
+                            Label("Write an App Store review", systemImage: "star")
+                        }
+                    }
                     if consent.privacyOptionsRequired {
                         Button { consent.presentPrivacyOptions() } label: {
                             Label("Ad privacy options", systemImage: "hand.raised.circle")

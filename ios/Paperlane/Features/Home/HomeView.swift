@@ -1,6 +1,7 @@
 import SwiftUI
 import SwiftData
 import PhotosUI
+import StoreReviewSupport
 
 /// Home screen: a giant Scan button (<=1 tap to capture) over a local-first library.
 struct HomeView: View {
@@ -38,6 +39,11 @@ struct HomeView: View {
     @State private var showSettings = false
     @State private var session = ScanSession.document
     @State private var cameraResult = ScanSession.Result.canceled
+    @State private var scanReview = ScanSaveReview.inactive
+    @State private var review = ReviewOpportunity()
+    @State private var consentAttemptSettled = false
+    @FocusState private var sortFocused: Bool
+    @AccessibilityFocusState private var sortAccessible: Bool
 
     private let files = DocumentFileStore.defaultStore()
     private let columns = [GridItem(.adaptive(minimum: 150), spacing: 16)]
@@ -96,12 +102,15 @@ struct HomeView: View {
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 2)
                         }
-                        AdBannerView()
+                        AdBannerView(onInteraction: interruptReview)
                     }
                     .background(PaperTheme.surface)
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
+            .simultaneousGesture(LongPressGesture(minimumDuration: 0).onEnded { _ in interruptReview() })
+            .onChange(of: selectedFolderID) { interruptReview() }
+            .onChange(of: sort) { interruptReview() }
             .disabled(importing)
             .overlay {
                 if importing {
@@ -116,7 +125,7 @@ struct HomeView: View {
                     }
                 }
             }
-            .fullScreenCover(isPresented: $showScanner, onDismiss: finishScan) {
+            .fullScreenCover(isPresented: $showScanner, onDismiss: { finishScan() }) {
                 DocumentScannerView { cameraResult = $0 }
                     .ignoresSafeArea()
             }
@@ -125,9 +134,11 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showMerge) { MergeView() }
             .sheet(isPresented: $showPaywall) { PaywallView() }
-            .sheet(item: CapturedBatch.presentation($batch, appLock: appLock)) { captured in
+            .sheet(item: CapturedBatch.presentation($batch, appLock: appLock), onDismiss: finishReview) { captured in
                 ReviewScanView(draft: captured) {
-                    if batch?.id == captured.id { batch = nil }
+                    guard batch === captured else { return }
+                    scanReview.confirmSave()
+                    batch = nil
                     searchText = ""
                     selectedFolderID = nil
                 }
@@ -149,12 +160,16 @@ struct HomeView: View {
             .onAppear { if !didSeeWelcome { showWelcome = true } }
             .task(id: libraryReadyForAds) {
                 guard libraryReadyForAds else { return }
+                consentAttemptSettled = false
                 // Give the departing sheet time to finish its dismissal animation.
                 try? await Task.sleep(for: .milliseconds(550))
                 guard !Task.isCancelled, libraryReadyForAds else { return }
                 if await consent.startAdsFromLibrary(whileAvailable: { libraryReadyForAds }), !iap.isPro {
                     interstitial.preload()
                 }
+                // A failed attempt also ends the wait, but a canceled task belongs to a prior visit.
+                guard !Task.isCancelled, libraryIsIdle else { return }
+                consentAttemptSettled = true
             }
             .alert("Rename document", isPresented: renameBinding) {
                 TextField("Name", text: $renameText)
@@ -167,13 +182,52 @@ struct HomeView: View {
                 Button("Cancel", role: .cancel) { newFolderName = "" }
             }
         }
+        .reviewWhenIdle(review, isIdle: libraryReadyForReview)
+        .onChange(of: libraryIsIdle) { _, idle in
+            if !idle {
+                consentAttemptSettled = false
+                interruptReview()
+            }
+        }
+        .onChange(of: consentSettled) { _, settled in
+            if settled && scanReview == .waitingForConsent { finishReview() }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { scanReview = .inactive }
+        }
+        .onChange(of: batch?.saveFailed) { _, failed in
+            if failed == true { scanReview = .inactive }
+        }
+        .onDisappear { scanReview = .inactive }
+    }
+
+    private var libraryIsIdle: Bool {
+        scenePhase == .active && appLock.state == .unlocked && didSeeWelcome && !showWelcome && !Self.isScreenshotRun &&
+        !searching && !showPhotos && !importing && !showScanner && batch == nil && selected == nil &&
+        !showSettings && !showMerge && !showPaywall && !creatingFolder && renaming == nil && scanError == nil
     }
 
     private var libraryReadyForAds: Bool {
-        scenePhase == .active && appLock.state == .unlocked && didSeeWelcome && !showWelcome && !iap.isPro &&
-        consent.informationReady && !consent.canRequestAds && !Self.isScreenshotRun &&
-        !searching && !showPhotos && !importing && !showScanner && batch == nil && selected == nil &&
-        !showSettings && !showMerge && !showPaywall && !creatingFolder && renaming == nil && scanError == nil
+        libraryIsIdle && !iap.isPro && consent.informationReady && !consent.canRequestAds
+    }
+
+    private var consentSettled: Bool {
+        iap.isPro || (consent.informationReady && (!libraryReadyForAds || consentAttemptSettled))
+    }
+
+    private var libraryReadyForReview: Bool {
+        libraryIsIdle && !iap.purchaseInFlight && consentSettled &&
+        !sortFocused && !sortAccessible
+    }
+
+    private func finishReview() {
+        guard scanReview.finish(inLibrary: libraryIsIdle, consentSettled: consentSettled) else { return }
+        review.completed(allowRequest: libraryReadyForReview)
+    }
+
+    private func interruptReview() {
+        scanReview.cancelPending()
+        review.cancel()
     }
 
     private var header: some View {
@@ -241,6 +295,8 @@ struct HomeView: View {
             Image(systemName: "arrow.up.arrow.down.circle").frame(width: 44, height: 44)
         }
         .accessibilityLabel("Sort documents")
+        .focused($sortFocused)
+        .accessibilityFocused($sortAccessible)
         .tint(PaperTheme.accent)
     }
 
@@ -385,7 +441,7 @@ struct HomeView: View {
         cameraResult = .canceled
         #if targetEnvironment(simulator)
         cameraResult = .pages(Samples.pages())
-        finishScan()
+        finishScan(sample: true)
         #else
         guard DocumentScannerView.isSupported else {
             session = .document
@@ -396,13 +452,15 @@ struct HomeView: View {
         #endif
     }
 
-    private func finishScan() {
+    private func finishScan(sample: Bool = false) {
         let next = session.finish(cameraResult)
         cameraResult = .canceled
         switch next {
         case .idle: break
         case .captureBack: startScan()
-        case .review(let images): batch = CapturedBatch(images: images)
+        case .review(let images):
+            scanReview.begin(sample: sample)
+            batch = CapturedBatch(images: images)
         case .showError:
             scanError = "The camera couldn’t finish scanning. Check camera access in Settings and try again."
         }
@@ -421,6 +479,7 @@ struct HomeView: View {
         do {
             let images = try await PhotoImport.load(selected)
             guard !Task.isCancelled, selected == photoItems else { return }
+            scanReview.begin(sample: false)
             batch = CapturedBatch(images: images)
         } catch {
             guard !Task.isCancelled, selected == photoItems else { return }
