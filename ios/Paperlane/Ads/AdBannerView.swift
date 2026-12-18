@@ -6,6 +6,7 @@ struct AdBannerView: View {
     static let testBannerUnit = "ca-app-pub-3940256099942544/2934735716"        // Google test
     static let releaseBannerUnit = "ca-app-pub-6563643868702361/9971076515"
     @State private var width: CGFloat = 0
+    let onInteraction: () -> Void
 
     var body: some View {
         let size = width > 0 ? currentOrientationAnchoredAdaptiveBanner(width: width) : nil
@@ -18,7 +19,7 @@ struct AdBannerView: View {
             } action: { width = $0 }
             .overlay {
                 if let size {
-                    BannerViewContainer(adSize: size)
+                    BannerViewContainer(adSize: size, onInteraction: onInteraction)
                         .frame(width: width, height: size.size.height)
                 }
             }
@@ -27,6 +28,18 @@ struct AdBannerView: View {
 }
 private struct BannerViewContainer: UIViewRepresentable {
     let adSize: AdSize
+    let onInteraction: () -> Void
+
+    @MainActor
+    final class Coordinator: NSObject, BannerViewDelegate {
+        var onInteraction: (() -> Void)?
+
+        func bannerViewDidRecordClick(_ bannerView: BannerView) { onInteraction?() }
+        func bannerViewWillPresentScreen(_ bannerView: BannerView) { onInteraction?() }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
     func makeUIView(context: Context) -> BannerView {
         #if DEBUG
         let unit = AdBannerView.testBannerUnit
@@ -34,9 +47,12 @@ private struct BannerViewContainer: UIViewRepresentable {
         let unit = AdBannerView.releaseBannerUnit
         #endif
         let banner = BannerView(adSize: adSize); banner.adUnitID = unit
+        context.coordinator.onInteraction = onInteraction
+        banner.delegate = context.coordinator
         banner.rootViewController = Self.keyWindowRoot(); banner.load(Request()); return banner
     }
     func updateUIView(_ banner: BannerView, context: Context) {
+        context.coordinator.onInteraction = onInteraction
         guard banner.adSize.size != adSize.size else { return }
         banner.adSize = adSize; banner.load(Request())
     }

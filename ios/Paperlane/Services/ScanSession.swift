@@ -1,5 +1,31 @@
 import UIKit
 
+/// Carry only the outcome of the current draft across the sheet dismissal.
+enum ScanSaveReview {
+    case inactive, editing, saved, waitingForConsent
+
+    mutating func begin(sample: Bool) {
+        self = sample ? .inactive : .editing
+    }
+
+    mutating func confirmSave() {
+        if self == .editing { self = .saved }
+    }
+
+    mutating func finish(inLibrary: Bool, consentSettled: Bool) -> Bool {
+        guard inLibrary, self == .saved || self == .waitingForConsent else {
+            self = .inactive
+            return false
+        }
+        self = consentSettled ? .inactive : .waitingForConsent
+        return consentSettled
+    }
+
+    mutating func cancelPending() {
+        if self == .waitingForConsent { self = .inactive }
+    }
+}
+
 /// Advance only after VisionKit has dismissed the previous camera.
 enum ScanSession {
     case document
