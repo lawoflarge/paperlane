@@ -9,7 +9,18 @@ struct CropEditorView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var quad = CropGeometry.full
 
-    private enum Corner: CaseIterable { case tl, tr, br, bl }
+    private enum Corner: CaseIterable {
+        case tl, tr, br, bl
+
+        var label: LocalizedStringKey {
+            switch self {
+            case .tl: "Top left crop corner"
+            case .tr: "Top right crop corner"
+            case .br: "Bottom right crop corner"
+            case .bl: "Bottom left crop corner"
+            }
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -17,7 +28,9 @@ struct CropEditorView: View {
                 let frame = Self.fittedRect(imageSize: image.size, container: geo.size)
                 ZStack(alignment: .topLeading) {
                     Color.black
-                    Image(uiImage: image).resizable().scaledToFit()
+                    Image(uiImage: image).resizable()
+                        .frame(width: frame.width, height: frame.height)
+                        .position(x: frame.midX, y: frame.midY)
                     quadOutline(in: frame)
                     ForEach(Array(Corner.allCases.enumerated()), id: \.offset) { _, corner in
                         handle(corner, in: frame)
@@ -25,6 +38,7 @@ struct CropEditorView: View {
                 }
                 .frame(width: geo.size.width, height: geo.size.height)
             }
+            .padding(22)
             .background(Color.black.ignoresSafeArea())
             .navigationTitle("Adjust crop")
             .navigationBarTitleDisplayMode(.inline)
@@ -78,11 +92,23 @@ struct CropEditorView: View {
     }
 
     private func handle(_ c: Corner, in frame: CGRect) -> some View {
-        Circle()
+        let point = corner(c)
+        let x = Int((point.x * 100).rounded())
+        let y = Int((point.y * 100).rounded())
+        return Circle()
             .fill(PaperTheme.accent)
             .frame(width: 22, height: 22)
             .overlay(Circle().stroke(.white, lineWidth: 2))
-            .position(screen(corner(c), in: frame))
+            .frame(width: 44, height: 44)
+            .contentShape(Rectangle())
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(c.label)
+            .accessibilityValue("\(x)% from left, \(y)% from top")
+            .accessibilityAction(named: Text("Move left")) { shift(c, dx: -0.05) }
+            .accessibilityAction(named: Text("Move right")) { shift(c, dx: 0.05) }
+            .accessibilityAction(named: Text("Move up")) { shift(c, dy: -0.05) }
+            .accessibilityAction(named: Text("Move down")) { shift(c, dy: 0.05) }
+            .position(screen(point, in: frame))
             .gesture(
                 DragGesture(minimumDistance: 0).onChanged { value in
                     guard frame.width > 0, frame.height > 0 else { return }
@@ -91,6 +117,11 @@ struct CropEditorView: View {
                     setCorner(c, CGPoint(x: nx, y: ny))
                 }
             )
+    }
+
+    private func shift(_ c: Corner, dx: CGFloat = 0, dy: CGFloat = 0) {
+        let point = corner(c)
+        setCorner(c, CGPoint(x: min(max(point.x + dx, 0), 1), y: min(max(point.y + dy, 0), 1)))
     }
 
     /// Where a scaledToFit image actually sits inside the container.

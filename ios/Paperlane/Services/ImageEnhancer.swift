@@ -15,11 +15,11 @@ struct ImageEnhancer {
         var id: String { rawValue }
         var label: String {
             switch self {
-            case .original: return "Original"
-            case .color: return "Color"
-            case .grayscale: return "Gray"
-            case .blackWhite: return "B&W"
-            case .sharpen: return "Sharpen"
+            case .original: return String(localized: "Original")
+            case .color: return String(localized: "Color")
+            case .grayscale: return String(localized: "Gray")
+            case .blackWhite: return String(localized: "B&W")
+            case .sharpen: return String(localized: "Sharpen")
             }
         }
         var systemImage: String {

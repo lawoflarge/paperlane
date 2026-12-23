@@ -239,7 +239,7 @@ struct HomeView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                         .foregroundStyle(PaperTheme.inkPrimary)
-                    Text("\(documents.count) document\(documents.count == 1 ? "" : "s")")
+                    Text(documents.count == 1 ? "1 document" : "\(documents.count) documents")
                         .font(.system(size: 13).monospacedDigit())
                         .foregroundStyle(PaperTheme.inkSecondary)
                 }
@@ -445,7 +445,7 @@ struct HomeView: View {
         #else
         guard DocumentScannerView.isSupported else {
             session = .document
-            scanError = "The document camera is unavailable. Try Photos to PDF instead."
+            scanError = String(localized: "The document camera is unavailable. Try Photos to PDF instead.")
             return
         }
         showScanner = true
@@ -462,7 +462,7 @@ struct HomeView: View {
             scanReview.begin(sample: sample)
             batch = CapturedBatch(images: images)
         case .showError:
-            scanError = "The camera couldn’t finish scanning. Check camera access in Settings and try again."
+            scanError = String(localized: "The camera couldn’t finish scanning. Check camera access in Settings and try again.")
         }
     }
 
@@ -483,7 +483,7 @@ struct HomeView: View {
             batch = CapturedBatch(images: images)
         } catch {
             guard !Task.isCancelled, selected == photoItems else { return }
-            scanError = "At least one photo couldn’t be opened. No pages were saved. Check that each photo is available and try again."
+            scanError = String(localized: "At least one photo couldn’t be opened. No pages were saved. Check that each photo is available and try again.")
         }
         photoItems = []
     }
@@ -515,7 +515,7 @@ struct HomeView: View {
         do {
             _ = try DocumentStore(context: context).duplicate(doc)
         } catch {
-            scanError = "Couldn’t copy this PDF. Check your available storage and try again."
+            scanError = String(localized: "Couldn’t copy this PDF. Check your available storage and try again.")
         }
     }
 
@@ -537,7 +537,7 @@ struct HomeView: View {
     private var folderBar: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                folderChip(title: "All", id: nil)
+                folderChip(title: String(localized: "All"), id: nil)
                 ForEach(folders) { folder in folderChip(title: folder.name, id: folder.uuid) }
                 Button { creatingFolder = true } label: {
                     Label("New", systemImage: "folder.badge.plus")
@@ -563,5 +563,6 @@ struct HomeView: View {
                 .overlay(Capsule().strokeBorder(selected ? Color.clear : PaperTheme.cardEdge, lineWidth: 0.5))
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

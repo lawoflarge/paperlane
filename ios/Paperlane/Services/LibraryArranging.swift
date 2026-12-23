@@ -11,10 +11,10 @@ enum DocumentSort: String, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .newest: return "Newest first"
-        case .oldest: return "Oldest first"
-        case .nameAZ: return "Name (A–Z)"
-        case .largest: return "Largest first"
+        case .newest: return String(localized: "Newest first")
+        case .oldest: return String(localized: "Oldest first")
+        case .nameAZ: return String(localized: "Name (A–Z)")
+        case .largest: return String(localized: "Largest first")
         }
     }
 

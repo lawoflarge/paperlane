@@ -13,53 +13,82 @@ final class IAPManager {
 
     private(set) var isPro = false
     private(set) var product: Product?
-    private(set) var purchaseInFlight = false
+    enum Action { case checkPrice, purchase, restore }
 
-    init() {
+    enum Notice: Identifiable {
+        case priceUnavailable, pending, purchaseFailed, unverified, restoreFailed, nothingToRestore
+        var id: Self { self }
+
+        var message: String {
+            switch self {
+            case .priceUnavailable: String(localized: "The App Store price is unavailable. Check your connection, then try again.")
+            case .pending: String(localized: "Your purchase is pending approval. Pro will unlock when the App Store confirms it.")
+            case .purchaseFailed: String(localized: "The purchase couldn’t be completed. Please try again.")
+            case .unverified: String(localized: "We couldn’t verify the purchase. Try restoring your purchases.")
+            case .restoreFailed: String(localized: "Couldn’t restore purchases. Check your connection and try again.")
+            case .nothingToRestore: String(localized: "No Paperlane Pro purchase was found for this Apple Account.")
+            }
+        }
+    }
+
+    private(set) var activity: Action?
+    var purchaseInFlight: Bool { activity != nil }
+    var displayPrice: String? {
+        guard let price = product?.displayPrice, !price.isEmpty else { return nil }
+        return price
+    }
+    var primaryAction: Action { displayPrice == nil ? .checkPrice : .purchase }
+
+    init(observeTransactions: Bool = true) {
         // App-lifetime listener for out-of-band transactions (Ask-to-Buy, refunds,
         // family sharing). Unstructured task; not stored — it lives with the app.
-        _ = listenForTransactions()
+        if observeTransactions { _ = listenForTransactions() }
     }
 
     /// Load the product and derive entitlement. Call at launch.
     func start() async {
-        await loadProduct()
+        _ = await perform(.checkPrice)
         await refreshEntitlements()
     }
 
-    func loadProduct() async {
-        product = try? await Product.products(for: [Self.productID]).first
-    }
-
-    /// Localized display price, with a safe fallback for previews / offline.
-    var displayPrice: String {
-        product?.displayPrice ?? "€4.99"
-    }
-
-    @discardableResult
-    func purchase() async throws -> Bool {
-        guard let product else { return false }
-        purchaseInFlight = true
-        defer { purchaseInFlight = false }
-        let result = try await product.purchase()
-        switch result {
-        case .success(let verification):
-            if case .verified(let transaction) = verification {
-                await transaction.finish()
+    /// Honor the action the user saw, even if a product loads before the task starts.
+    func perform(_ action: Action) async -> Notice? {
+        guard activity == nil, !isPro else { return nil }
+        activity = action
+        defer { activity = nil }
+        do {
+            switch action {
+            case .checkPrice:
+                product = try await Product.products(for: [Self.productID]).first
+                return displayPrice == nil ? .priceUnavailable : nil
+            case .purchase:
+                guard let product, displayPrice != nil else { return .priceUnavailable }
+                switch try await product.purchase() {
+                case .success(.verified(let transaction)):
+                    await transaction.finish()
+                    await refreshEntitlements()
+                    return isPro ? nil : .unverified
+                case .success(.unverified): return .unverified
+                case .pending: return .pending
+                case .userCancelled: return nil
+                @unknown default: return .purchaseFailed
+                }
+            case .restore:
+                try await AppStore.sync()
                 await refreshEntitlements()
-                return isPro
+                return isPro ? nil : .nothingToRestore
             }
-            return false
-        case .userCancelled, .pending:
-            return false
-        @unknown default:
-            return false
+        } catch StoreKitError.userCancelled {
+            return nil
+        } catch {
+            switch action {
+            case .checkPrice:
+                product = nil
+                return .priceUnavailable
+            case .purchase: return .purchaseFailed
+            case .restore: return .restoreFailed
+            }
         }
-    }
-
-    func restore() async {
-        try? await AppStore.sync()
-        await refreshEntitlements()
     }
 
     func refreshEntitlements() async {

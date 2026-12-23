@@ -25,6 +25,14 @@ struct LibraryArrangingTests {
         #expect(result.map(\.title) == ["Untitled A"])
     }
 
+    @Test func findsChineseSubstringsWithoutWordBoundaries() {
+        let docs = [doc("电子发票", ocrText: "办公用品采购清单"), doc("货运单", ocrText: "运费总计")]
+        for query in ["发票", "  用品采购  "] {
+            let result = LibraryArranging.arrange(docs, sort: .newest, query: query)
+            #expect(result.map(\.title) == ["电子发票"])
+        }
+    }
+
     @Test func folderIDScopesResults() {
         let folder = UUID()
         let a = doc("A"); a.folderID = folder
