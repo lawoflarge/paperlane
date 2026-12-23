@@ -178,6 +178,36 @@ section:first-of-type { border-top: 0; }
 .shot figcaption { margin: 20px auto 0; max-width: 29ch; font-size: 16px; color: var(--ink-2); }
 .shot figcaption strong { display: block; color: var(--ink); margin-bottom: 6px; font: 700 1.2rem/1.2 var(--serif); }
 .demo-link { font-size: 16px; color: var(--ink-2); }
+
+/* The guide keeps small search text upright and the source pages in reading order. */
+.find .cta-row a {
+  display: inline-flex; align-items: center; min-height: 46px; line-height: 1.4;
+  font-size: 16px; font-weight: 600; text-align: center;
+}
+.find .cta-row a[data-aso-cta] {
+  padding: 11px 18px; border-radius: 10px; background: var(--ink); color: var(--paper);
+  text-decoration: none; justify-content: center;
+}
+.find .cta-row a[data-aso-cta]:hover { text-decoration: underline; }
+.find .cta-row a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.find .search-shot { width: min(100%, 72vw, 270px); justify-self: center; text-align: center; }
+.find .search-shot figcaption { margin-top: 20px; }
+.find .catalog {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 3vw, 30px);
+  margin: 24px 0 16px; list-style: none; font-weight: 600;
+}
+.find .catalog a { display: block; font-size: clamp(14px, 3.5vw, 17px); }
+.find .catalog img {
+  display: block; width: 100%; margin-bottom: 10px; border: 1px solid var(--edge);
+  box-shadow: 0 5px 12px -6px #35210f52;
+}
+.find .catalog a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.find .accent { white-space: nowrap; }
+.find:lang(zh-Hans) { line-height: 1.8; line-break: strict; }
+.find:lang(zh-Hans) .eyebrow { text-transform: none; letter-spacing: .06em; }
+.find:lang(zh-Hans) :is(h1, h2) { line-height: 1.3; letter-spacing: 0; }
+.find:lang(zh-Hans) h1 { font-size: clamp(28px, 5vw, 42px); }
+
 @media (max-width: 600px) {
   .shots { grid-template-columns: 1fr; }
   .shot { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 16px; align-items: center; }
