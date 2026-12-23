@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://getpaperlane.vercel.app/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://getpaperlane.vercel.app/shots/01.webp</image:loc></image:image>
@@ -28,6 +28,18 @@
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://getpaperlane.vercel.app/find-text-photo-pdf-iphone</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://getpaperlane.vercel.app/shots/find-zh.webp</image:loc></image:image>
+    <image:image><image:loc>https://getpaperlane.vercel.app/samples/catalog-3.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://getpaperlane.vercel.app/zh-hans/find-text-photo-pdf-iphone</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://getpaperlane.vercel.app/shots/find-zh.webp</image:loc></image:image>
+    <image:image><image:loc>https://getpaperlane.vercel.app/samples/catalog-3.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://getpaperlane.vercel.app/free-pdf-scanner-app-iphone</loc>
@@ -57,7 +69,7 @@
   </url>
   <url>
     <loc>https://getpaperlane.vercel.app/searchable-pdf-ocr-iphone</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://getpaperlane.vercel.app/shots/01.webp</image:loc></image:image>
