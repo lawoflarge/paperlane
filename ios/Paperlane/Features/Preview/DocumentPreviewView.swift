@@ -19,7 +19,8 @@ struct DocumentPreviewView: View {
     @State private var showPaywall = false
     @State private var working = false
     @State private var reloadToken = UUID()
-    @State private var shareItem: ShareItem?
+    @State private var shareItem: DocumentFileStore.TemporaryExport?
+    @State private var exportFailed = false
     @State private var askPassword = false
     @State private var password = ""
     @State private var showPages = false
@@ -52,9 +53,11 @@ struct DocumentPreviewView: View {
                 ToolbarItem(placement: .topBarLeading) { Button("Done") { finishPreview() } }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showShare = true } label: { Image(systemName: "square.and.arrow.up") }
+                        .accessibilityLabel("Share PDF")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { rotate() } label: { Image(systemName: "rotate.right") }
+                        .accessibilityLabel("Rotate all pages 90°")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showPages = true } label: { Image(systemName: "square.stack") }
@@ -68,6 +71,11 @@ struct DocumentPreviewView: View {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text("The saved PDF is unchanged. Check your available storage and try again.")
+            }
+            .alert("Couldn’t prepare the export", isPresented: $exportFailed) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Your original PDF is unchanged. Check your available storage, then choose the export option again.")
             }
             .sheet(isPresented: $showPages, onDismiss: { reloadToken = UUID() }) {
                 PageManagerView(document: document, files: files)
@@ -83,7 +91,9 @@ struct DocumentPreviewView: View {
                 }
             }
             .sheet(isPresented: $showShare) { ShareSheet(items: [url]) }
-            .sheet(item: $shareItem) { item in ShareSheet(items: [item.url]) }
+            .sheet(item: $shareItem) { item in
+                ShareSheet(items: [item.url]) { item.remove() }
+            }
             .sheet(isPresented: $showPaywall) { PaywallView() }
             .alert("Set a password", isPresented: $askPassword) {
                 SecureField("Password", text: $password)
@@ -115,6 +125,7 @@ struct DocumentPreviewView: View {
         } label: {
             Image(systemName: "wand.and.stars")
         }
+        .accessibilityLabel("Pro tools")
     }
 
     private enum TextFormat { case txt, docx }
@@ -145,11 +156,18 @@ struct DocumentPreviewView: View {
     }
 
     private func export(_ format: ImageExporter.Format) {
-        guard let data = ProDocumentActions(files: files).exportImage(document, format: format) else { return }
+        let data = ProDocumentActions(files: files).exportImage(document, format: format)
         let ext = format == .jpeg ? "jpg" : "png"
-        let out = URL.temporaryDirectory.appending(path: "\(document.title).\(ext)")
-        try? data.write(to: out)
-        shareItem = ShareItem(url: out)
+        share(data, named: "\(document.title).\(ext)")
+    }
+
+    private func share(_ data: Data?, named name: String) {
+        guard let data else { exportFailed = true; return }
+        do {
+            shareItem = try DocumentFileStore.TemporaryExport(data, named: name)
+        } catch {
+            exportFailed = true
+        }
     }
 
     private func copyText() {
@@ -162,17 +180,16 @@ struct DocumentPreviewView: View {
         let (data, ext): (Data, String) = format == .txt
             ? (exporter.txtData(text), "txt")
             : (exporter.docxData(text), "docx")
-        let out = URL.temporaryDirectory.appending(path: "\(document.title).\(ext)")
-        try? data.write(to: out)
-        shareItem = ShareItem(url: out)
+        share(data, named: "\(document.title).\(ext)")
     }
 
     private func compress(_ quality: PDFCompressor.Quality) {
         guard let data = try? files.read(fileName: document.fileName),
-              let compressed = PDFCompressor().compress(data, quality: quality) else { return }
-        let out = URL.temporaryDirectory.appending(path: "\(document.title) (compressed).pdf")
-        try? compressed.write(to: out)
-        shareItem = ShareItem(url: out)
+              let compressed = PDFCompressor().compress(data, quality: quality) else {
+            exportFailed = true
+            return
+        }
+        share(compressed, named: String(localized: "\(document.title) (compressed).pdf"))
     }
 
     private func startMarkup() {
@@ -248,18 +265,11 @@ struct DocumentPreviewView: View {
     }
 
     private func runEncrypt() {
-        guard !password.isEmpty,
-              let data = ProDocumentActions(files: files).encrypted(document, password: password) else { return }
-        let out = URL.temporaryDirectory.appending(path: "\(document.title) (locked).pdf")
-        try? data.write(to: out)
+        guard !password.isEmpty else { return }
+        let data = ProDocumentActions(files: files).encrypted(document, password: password)
         password = ""
-        shareItem = ShareItem(url: out)
+        share(data, named: String(localized: "\(document.title) (locked).pdf"))
     }
-}
-
-struct ShareItem: Identifiable {
-    let id = UUID()
-    let url: URL
 }
 
 private struct PDFKitView: UIViewRepresentable {
@@ -302,8 +312,14 @@ private struct PDFKitView: UIViewRepresentable {
 
 struct ShareSheet: UIViewControllerRepresentable {
     let items: [Any]
+    var onComplete: (@Sendable () -> Void)?
+
     func makeUIViewController(context: Context) -> UIActivityViewController {
-        UIActivityViewController(activityItems: items, applicationActivities: nil)
+        let controller = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        if let onComplete {
+            controller.completionWithItemsHandler = { _, _, _, _ in onComplete() }
+        }
+        return controller
     }
     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
 }

@@ -6,6 +6,7 @@ import UIKit
 /// text layer drawn on top in clear ink (the "invisible-made-searchable" magic).
 /// On-device Vision only — scanned content never leaves the phone.
 struct OCRService {
+    var language = Bundle.main.preferredLocalizations.first
 
     /// A searchable PDF plus the plain recognized text, produced in a single OCR
     /// pass (the text feeds free in-document search + Pro text export).
@@ -60,6 +61,11 @@ struct OCRService {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = true
+        // Vision needs Chinese first to recognize mixed Chinese and English pages.
+        if language == "zh-Hans", let supported = try? request.supportedRecognitionLanguages(),
+           supported.contains("zh-Hans"), supported.contains("en-US") {
+            request.recognitionLanguages = ["zh-Hans", "en-US"]
+        }
         let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
         try? handler.perform([request])
         return request.results ?? []

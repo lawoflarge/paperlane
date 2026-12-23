@@ -41,7 +41,7 @@ final class AppLock {
             return
         }
         let success = (try? await context.evaluatePolicy(
-            .deviceOwnerAuthentication, localizedReason: "Unlock your scans")) ?? false
+            .deviceOwnerAuthentication, localizedReason: String(localized: "Unlock your scans"))) ?? false
         if success { state = .unlocked }
     }
 }

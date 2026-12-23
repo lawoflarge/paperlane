@@ -62,12 +62,13 @@ struct FirstRunView: View {
         dismiss()
     }
 
-    private func feature(_ symbol: String, _ title: String, _ detail: String) -> some View {
+    private func feature(_ symbol: String, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: symbol)
                 .font(.title3)
                 .foregroundStyle(PaperTheme.accent)
                 .frame(width: 26)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.headline)
                 Text(detail).font(.subheadline).foregroundStyle(PaperTheme.inkSecondary)

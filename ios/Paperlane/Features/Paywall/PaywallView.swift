@@ -6,13 +6,13 @@ import SwiftUI
 struct PaywallView: View {
     @Environment(IAPManager.self) private var iap
     @Environment(\.dismiss) private var dismiss
-    @State private var working = false
+    @State private var notice: IAPManager.Notice?
 
-    private let features: [(icon: String, text: String)] = [
+    private let features: [(icon: String, text: LocalizedStringKey)] = [
         ("text.viewfinder", "Export text to .txt & Word (.docx)"),
         ("arrow.down.right.and.arrow.up.left", "Compress PDFs to email-friendly size"),
         ("doc.on.doc", "Merge separate PDFs into one file"),
-        ("photo", "Export pages as JPG or PNG"),
+        ("photo", "Export the first page as JPG or PNG"),
         ("lock", "Password-protect your PDFs")
     ]
 
@@ -27,6 +27,7 @@ struct PaywallView: View {
                             .font(.system(size: 26))
                             .foregroundStyle(PaperTheme.inkTertiary)
                     }
+                    .accessibilityLabel("Close")
                 }
                 .padding([.top, .trailing], 16)
 
@@ -36,9 +37,10 @@ struct PaywallView: View {
                         ledger
                         priceBlock
                         cta
-                        Button("Restore Purchases") { Task { await iap.restore(); if iap.isPro { dismiss() } } }
+                        Button("Restore Purchases") { Task { notice = await iap.perform(.restore) } }
                             .font(.system(size: 15, weight: .medium))
                             .tint(PaperTheme.inkSecondary)
+                            .disabled(iap.purchaseInFlight)
                         legal
                     }
                     .padding(24)
@@ -46,6 +48,7 @@ struct PaywallView: View {
             }
         }
         .onChange(of: iap.isPro) { _, isPro in if isPro { dismiss() } }
+        .alert(item: $notice) { Alert(title: Text("Paperlane Pro"), message: Text($0.message)) }
     }
 
     private var header: some View {
@@ -63,12 +66,13 @@ struct PaywallView: View {
 
     private var ledger: some View {
         VStack(spacing: 0) {
-            ForEach(features, id: \.text) { feature in
+            ForEach(features, id: \.icon) { feature in
                 HStack(spacing: 14) {
                     Image(systemName: feature.icon)
                         .font(.system(size: 17))
                         .foregroundStyle(PaperTheme.accent)
                         .frame(width: 26)
+                        .accessibilityHidden(true)
                     Text(feature.text)
                         .font(.system(size: 16))
                         .foregroundStyle(PaperTheme.inkPrimary)
@@ -76,6 +80,7 @@ struct PaywallView: View {
                     Image(systemName: "checkmark")
                         .font(.system(size: 14, weight: .bold))
                         .foregroundStyle(PaperTheme.successLedger)
+                        .accessibilityHidden(true)
                 }
                 .padding(.vertical, 14)
                 Rectangle().fill(PaperTheme.separator).frame(height: 0.5)
@@ -89,9 +94,15 @@ struct PaywallView: View {
 
     private var priceBlock: some View {
         VStack(spacing: 2) {
-            Text(iap.displayPrice)
-                .font(.serif(40, .bold))
-                .foregroundStyle(PaperTheme.inkPrimary)
+            if let price = iap.displayPrice {
+                Text(price)
+                    .font(.serif(40, .bold))
+                    .foregroundStyle(PaperTheme.inkPrimary)
+            } else if iap.activity != .checkPrice {
+                Text("Price unavailable")
+                    .font(.headline)
+                    .foregroundStyle(PaperTheme.inkPrimary)
+            }
             Text("one-time purchase")
                 .font(.system(size: 13, weight: .semibold))
                 .textCase(.uppercase)
@@ -101,22 +112,28 @@ struct PaywallView: View {
     }
 
     private var cta: some View {
-        Button {
-            working = true
-            Task { _ = try? await iap.purchase(); working = false }
+        let action = iap.primaryAction
+        return Button {
+            Task { notice = await iap.perform(action) }
         } label: {
             HStack(spacing: 10) {
-                if working { ProgressView().tint(PaperTheme.scanButtonGlyph) }
-                Text(working ? "Processing…" : "Go Pro")
-                    .font(.system(size: 19, weight: .semibold, design: .rounded))
+                if iap.purchaseInFlight { ProgressView().tint(PaperTheme.scanButtonGlyph) }
+                switch iap.activity {
+                case .checkPrice: Text("Checking price…")
+                case .purchase: Text("Processing…")
+                case .restore: Text("Restoring purchases…")
+                case nil:
+                    if action == .checkPrice { Text("Check price") } else { Text("Go Pro") }
+                }
             }
+            .font(.system(size: 19, weight: .semibold, design: .rounded))
             .foregroundStyle(PaperTheme.scanButtonGlyph)
             .frame(maxWidth: .infinity)
             .frame(height: 60)
             .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(PaperTheme.accent))
         }
         .buttonStyle(InkPressButtonStyle())
-        .disabled(working)
+        .disabled(iap.purchaseInFlight)
     }
 
     private var legal: some View {

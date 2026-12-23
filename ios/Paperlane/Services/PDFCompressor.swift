@@ -9,9 +9,9 @@ struct PDFCompressor {
         var id: String { rawValue }
         var label: String {
             switch self {
-            case .low: return "Smallest"
-            case .medium: return "Balanced"
-            case .high: return "Best quality"
+            case .low: return String(localized: "Smallest")
+            case .medium: return String(localized: "Balanced")
+            case .high: return String(localized: "Best quality")
             }
         }
         var jpeg: CGFloat { self == .low ? 0.3 : self == .medium ? 0.5 : 0.75 }

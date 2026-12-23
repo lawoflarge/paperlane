@@ -1,12 +1,7 @@
 import Testing
 @testable import Paperlane
 
-/// Entitlement-derivation logic tests.
-///
-/// The purchase → `isPro` flip and Restore are verified LIVE in the running app
-/// with the scheme's StoreKit configuration (Phase 2b eyeball). `SKTestSession`
-/// does not serve products under Xcode 26.5's Swift Testing runner, so the
-/// purchase-simulation path is exercised live rather than in this unit harness.
+/// Entitlement derivation requires the scheme's local StoreKit configuration.
 @MainActor
 @Suite(.serialized)
 struct IAPManagerTests {
@@ -18,9 +13,23 @@ struct IAPManagerTests {
         #expect(manager.isPro == false)
     }
 
-    @Test func displayPriceHasSafeFallbackWhenProductUnavailable() {
-        let manager = IAPManager()
-        // Product not loaded -> a non-empty fallback price is shown (never blank).
-        #expect(!manager.displayPrice.isEmpty)
+}
+
+@MainActor
+struct CheckoutTests {
+    @Test func unavailableProductShowsOnlyAPriceCheck() {
+        let manager = IAPManager(observeTransactions: false)
+        #expect(manager.displayPrice == nil)
+        #expect(manager.primaryAction == .checkPrice)
+        #expect(!manager.purchaseInFlight)
+    }
+
+    @Test func missingProductCannotStartPayment() async {
+        let manager = IAPManager(observeTransactions: false)
+        let result = await manager.perform(.purchase)
+        #expect(result == .priceUnavailable)
+        #expect(!manager.isPro)
+        #expect(manager.displayPrice == nil)
+        #expect(manager.activity == nil)
     }
 }

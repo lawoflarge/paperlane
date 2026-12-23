@@ -92,7 +92,7 @@ struct DocumentStore {
     func duplicate(_ doc: ScannedDocument) throws -> ScannedDocument {
         let data = try files.read(fileName: doc.fileName)
         return try save(
-            title: "Copy of \(doc.title)",
+            title: String(localized: "Copy of \(doc.title)"),
             pdfData: data,
             pageCount: doc.pageCount,
             ocrText: PDFDocument(data: data)?.string ?? "",

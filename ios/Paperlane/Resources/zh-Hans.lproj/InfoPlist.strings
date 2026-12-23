@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane 使用相机将文档扫描成 PDF。所有页面都在本机处理，绝不会上传。";
+"NSPhotoLibraryUsageDescription" = "Paperlane 会导入你选择的照片，方便你将其制作成清晰、可搜索的 PDF。图像在本机处理。";
+"NSFaceIDUsageDescription" = "Paperlane 使用面容 ID 锁定这台设备上的文档库。";
+"NSContactsUsageDescription" = "Paperlane 可以将扫描的名片直接存入你的通讯录。";
+"NSUserTrackingUsageDescription" = "我们使用你的数据来展示与你更相关的广告。";

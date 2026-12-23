@@ -12,7 +12,13 @@ struct AutoNamerTests {
 
     @Test func fallsBackToDateWhenNoText() {
         let name = AutoNamer.suggest(ocrText: "   \n  ", date: fixedDate)
-        #expect(name.hasPrefix("Scan "))
+        let prefix = Bundle.main.preferredLocalizations.first == "zh-Hans" ? "扫描件 " : "Scan "
+        #expect(name.hasPrefix(prefix))
+    }
+
+    @Test func shortChineseDocumentTypeIsAUsableTitle() {
+        let name = AutoNamer.suggest(ocrText: "收据\n办公用品采购清单", date: fixedDate)
+        #expect(name.hasPrefix("收据"))
     }
 
     @Test func longLineIsTruncatedWithEllipsis() {

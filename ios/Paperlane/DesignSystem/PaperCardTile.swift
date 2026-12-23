@@ -37,7 +37,7 @@ struct PaperCardTile: View {
                 Text(metadata)
                     .font(.system(size: 12).monospacedDigit())
                     .foregroundStyle(PaperTheme.inkSecondary)
-                    .lineLimit(1)
+                    .lineLimit(2)
             }
             .padding(10)
         }
@@ -65,7 +65,8 @@ struct PaperCardTile: View {
     private var metadata: String {
         let date = createdAt.formatted(date: .abbreviated, time: .omitted)
         let size = ByteCountFormatter.string(fromByteCount: Int64(fileSizeBytes), countStyle: .file)
-        return "\(pageCount) page\(pageCount == 1 ? "" : "s") · \(size) · \(date)"
+        let pages = pageCount == 1 ? String(localized: "1 page") : String(localized: "\(pageCount) pages")
+        return "\(pages) · \(size) · \(date)"
     }
 
     private func loadThumb() -> UIImage? {

@@ -9,6 +9,7 @@ struct SettingsView: View {
     @Environment(ConsentManager.self) private var consent
     @Environment(\.dismiss) private var dismiss
     @State private var lockOn = false
+    @State private var notice: IAPManager.Notice?
     @State private var promotions = AppPromotions.makeStore()
 
     var body: some View {
@@ -27,9 +28,14 @@ struct SettingsView: View {
                         Label("Pro unlocked", systemImage: "checkmark.seal.fill")
                             .foregroundStyle(PaperTheme.successLedger)
                     } else {
-                        Button { Task { await iap.restore() } } label: {
-                            Label("Restore purchases", systemImage: "arrow.clockwise")
+                        Button { Task { notice = await iap.perform(.restore) } } label: {
+                            if iap.activity == .restore {
+                                ProgressView("Restoring purchases…")
+                            } else {
+                                Label("Restore purchases", systemImage: "arrow.clockwise")
+                            }
                         }
+                        .disabled(iap.purchaseInFlight)
                     }
                 }
 
@@ -62,6 +68,7 @@ struct SettingsView: View {
             .tint(PaperTheme.accent)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } } }
             .onAppear { lockOn = appLock.isEnabled }
+            .alert(item: $notice) { Alert(title: Text("Paperlane Pro"), message: Text($0.message)) }
             }
             .promotionLifecycle(promotions)
         }

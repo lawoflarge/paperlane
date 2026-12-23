@@ -21,6 +21,40 @@ struct DocumentFileStore {
         directory.appending(path: fileName, directoryHint: .notDirectory)
     }
 
+    /// Keep a share's display name independent of other pending exports.
+    struct TemporaryExport: Identifiable, Sendable {
+        let url: URL
+        var id: URL { url }
+
+        init(_ data: Data, named name: String, in directory: URL = .temporaryDirectory) throws {
+            let clean = name.replacingOccurrences(of: "/", with: "-")
+            guard !clean.contains("\0"), let dot = clean.lastIndex(of: ".") else {
+                throw CocoaError(.fileWriteInvalidFileName)
+            }
+            // Keep the extension and whole characters within a 255-byte filename.
+            let suffix = clean[dot...]
+            var remaining = 255 - suffix.utf8.count
+            let stem = clean[..<dot].prefix { character in
+                remaining -= character.utf8.count
+                return remaining >= 0
+            }
+            guard !stem.isEmpty, suffix.count > 1 else { throw CocoaError(.fileWriteInvalidFileName) }
+            let folder = directory.appending(component: UUID().uuidString, directoryHint: .isDirectory)
+            url = folder.appending(component: String(stem) + suffix, directoryHint: .notDirectory)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+            do {
+                try data.write(to: url, options: .atomic)
+            } catch {
+                remove()
+                throw error
+            }
+        }
+
+        func remove() {
+            try? FileManager.default.removeItem(at: url.deletingLastPathComponent())
+        }
+    }
+
     private func ensureDirectory() throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     }

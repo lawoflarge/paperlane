@@ -4,9 +4,8 @@ import UIKit
 /// Simulator feeds a faux scanned page to exercise save → library → preview.
 enum Samples {
     static func autoName(date: Date = .now) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "MMM d, yyyy 'at' h:mm a"
-        return "Scan " + formatter.string(from: date)
+        let stamp = date.formatted(date: .abbreviated, time: .shortened)
+        return String(localized: "Scan \(stamp)")
     }
 
     static func pages() -> [UIImage] { [invoicePage()] }

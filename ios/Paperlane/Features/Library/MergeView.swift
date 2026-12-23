@@ -21,13 +21,16 @@ struct MergeView: View {
                             .foregroundStyle(selected.contains(doc.persistentModelID) ? PaperTheme.accent : PaperTheme.inkTertiary)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(doc.title).font(.serif(16, .medium)).foregroundStyle(PaperTheme.inkPrimary).lineLimit(1)
-                            Text("\(doc.pageCount) page\(doc.pageCount == 1 ? "" : "s")")
+                            Text(doc.pageCount == 1 ? "1 page" : "\(doc.pageCount) pages")
                                 .font(.system(size: 12).monospacedDigit())
                                 .foregroundStyle(PaperTheme.inkSecondary)
                         }
                     }
                     .contentShape(Rectangle())
                     .onTapGesture { toggle(doc) }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(selected.contains(doc.persistentModelID) ? [.isButton, .isSelected] : .isButton)
+                    .accessibilityAction { toggle(doc) }
                 }
             }
             .navigationTitle("Combine PDFs")
@@ -59,7 +62,7 @@ struct MergeView: View {
         guard let merged = PDFMerger().merge(datas),
               let pdf = PDFDocument(data: merged) else { return }
         _ = try? DocumentStore(context: context).save(
-            title: "Combined " + Samples.autoName(),
+            title: String(localized: "Combined \(Samples.autoName())"),
             pdfData: merged,
             pageCount: pdf.pageCount
         )

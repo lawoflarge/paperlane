@@ -149,6 +149,8 @@ struct ReviewScanView: View {
                                           lineWidth: draft.mode == option ? 1 : 0.5))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(option.label)
+                    .accessibilityAddTraits(draft.mode == option ? .isSelected : [])
                 }
             }
             .padding(.horizontal, 20)

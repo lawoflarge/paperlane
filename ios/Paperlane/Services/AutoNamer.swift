@@ -8,18 +8,12 @@ enum AutoNamer {
         let firstLine = ocrText
             .split(whereSeparator: \.isNewline)
             .map { $0.trimmingCharacters(in: .whitespaces) }
-            .first { $0.count >= 3 }
-        let stamp = dateStamp(date)
-        guard let line = firstLine, !line.isEmpty else { return "Scan \(stamp)" }
+            .first { $0.count >= 3 || $0.wholeMatch(of: /\p{Han}{2}/) != nil }
+        let stamp = date.formatted(date: .abbreviated, time: .omitted)
+        guard let line = firstLine else { return String(localized: "Scan \(stamp)") }
         let clipped = line.count > 40
             ? String(line.prefix(40)).trimmingCharacters(in: .whitespaces) + "…"
             : line
-        return "\(clipped) — \(stamp)"
-    }
-
-    private static func dateStamp(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "MMM d, yyyy"
-        return formatter.string(from: date)
+        return String(localized: "\(clipped) — \(stamp)")
     }
 }

@@ -8,9 +8,14 @@
       "internalID" : "1000000001",
       "localizations" : [
         {
-          "description" : "Unlock OCR searchable text, merge into one PDF, JPG and PNG export, password protection, and custom file naming. Removes all ads. One-time purchase, yours forever.",
+          "description" : "Merge, sign, and compress PDFs. No ads. Pay once.",
           "displayName" : "Paperlane Pro",
           "locale" : "en_US"
+        },
+        {
+          "description" : "合并、签署和压缩 PDF，移除广告。一次购买。",
+          "displayName" : "Paperlane Pro",
+          "locale" : "zh_Hans"
         }
       ],
       "productID" : "de.levinschwab.scanlite.pro.lifetime",
