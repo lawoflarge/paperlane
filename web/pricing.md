@@ -1,6 +1,6 @@
 # Paperlane Pricing
 
-Paperlane works on iPhone and iPad with iOS or iPadOS 17 or later. The interface is in English.
+Paperlane 2.2.1 has English and Simplified Chinese interfaces on iPhone and iPad. It requires iOS or iPadOS 17 or later.
 
 ## Free
 - Price: Free (no subscription, no recurring charge).
@@ -10,7 +10,7 @@ Paperlane works on iPhone and iPad with iOS or iPadOS 17 or later. The interface
 
 ## Paperlane Pro
 - Price: USD 4.99 in the United States, a one-time purchase (non-consumable). No subscription, no recurring charge. Other regions are priced in local currency.
-- Pro removes ads and lets you export recognized text as .txt or .docx, use smart rename, merge separate saved PDFs, export just the first page as a JPG or PNG, compress PDFs, mark up and sign pages, save a business card as a contact and password-protect PDFs.
+- Pro removes ads and adds the Copy text command, .txt and Word (.docx) export, smart rename and merging of separate saved PDFs. You can also export just the first page as a JPG or PNG, compress PDFs, mark up and sign pages, save a business card as a contact and password-protect PDFs.
 
 ## Notes
 - Scanning to PDF is always free. Paperlane Pro is optional.
