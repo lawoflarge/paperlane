@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane korzysta z aparatu, aby skanować dokumenty i tworzyć pliki PDF. Strony są przetwarzane na Twoim urządzeniu i nigdy nie są przesyłane na serwer.";
+"NSPhotoLibraryUsageDescription" = "Paperlane importuje wybrane przez Ciebie zdjęcia, aby można było tworzyć z nich czytelne pliki PDF z możliwością wyszukiwania tekstu. Obrazy są przetwarzane na Twoim urządzeniu.";
+"NSFaceIDUsageDescription" = "Paperlane używa Face ID do blokowania biblioteki dokumentów na tym urządzeniu.";
+"NSContactsUsageDescription" = "Paperlane może zachować zeskanowaną wizytówkę bezpośrednio w Kontaktach.";
+"NSUserTrackingUsageDescription" = "Używamy Twoich danych, aby wyświetlać Ci lepiej dopasowane reklamy.";

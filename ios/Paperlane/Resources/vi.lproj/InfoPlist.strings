@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane dùng camera để quét tài liệu của bạn thành tệp PDF. Các trang được xử lý trên thiết bị của bạn và không bao giờ được tải lên.";
+"NSPhotoLibraryUsageDescription" = "Paperlane nhập ảnh bạn chọn để bạn có thể chuyển ảnh thành tệp PDF rõ ràng, có thể tìm kiếm văn bản. Hình ảnh được xử lý trên thiết bị của bạn.";
+"NSFaceIDUsageDescription" = "Paperlane dùng Face ID để khóa thư viện tài liệu của bạn trên thiết bị này.";
+"NSContactsUsageDescription" = "Paperlane có thể lưu danh thiếp đã quét trực tiếp vào Danh bạ của bạn.";
+"NSUserTrackingUsageDescription" = "Chúng tôi dùng dữ liệu của bạn để hiển thị quảng cáo phù hợp hơn với bạn.";

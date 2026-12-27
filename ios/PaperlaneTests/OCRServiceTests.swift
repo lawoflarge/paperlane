@@ -16,10 +16,16 @@ struct OCRServiceTests {
 
     @Test func recognitionKeepsTheDefaultForUnsupportedLanguagesAndScripts() {
         let supported = ["en-US", "zh-Hans", "de-DE"]
-        for language in [nil, "en", "en-GB", "zh-Hant", "nl", "unknown"] {
+        for language in [nil, "en", "en-GB", "zh-Hant", "nl", "he", "ar", "ta", "bn", "unknown"] {
             #expect(OCRService(language: language).recognitionLanguages(supported) == nil)
         }
         #expect(OCRService(language: "de").recognitionLanguages(["de-DE"]) == nil)
+    }
+
+    @Test func interfaceTranslationAloneDoesNotEnableTextRecognition() {
+        let ocr = OCRService(language: "ar")
+        #expect(ocr.recognitionLanguages(["en-US", "fr-FR"]) == nil)
+        #expect(ocr.recognitionLanguages(["en-US", "ar-SA"]) == ["ar-SA", "en-US"])
     }
 
     @Test func searchablePDFContainsSelectableText() {

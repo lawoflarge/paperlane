@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane folosește camera pentru a scana documentele în format PDF. Paginile sunt procesate pe dispozitivul dvs. și nu sunt încărcate niciodată pe un server.";
+"NSPhotoLibraryUsageDescription" = "Paperlane importă pozele alese de dvs. pentru a le transforma în fișiere PDF clare, în care puteți căuta text. Imaginile sunt procesate pe dispozitivul dvs.";
+"NSFaceIDUsageDescription" = "Paperlane folosește Face ID pentru a bloca biblioteca de documente de pe acest dispozitiv.";
+"NSContactsUsageDescription" = "Paperlane poate salva o carte de vizită scanată direct în aplicația Contacte.";
+"NSUserTrackingUsageDescription" = "Folosim datele dvs. pentru a vă afișa reclame mai relevante.";

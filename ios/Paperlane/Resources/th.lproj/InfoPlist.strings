@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane ใช้กล้องสแกนเอกสารของคุณเป็นไฟล์ PDF ระบบประมวลผลแต่ละหน้าบนอุปกรณ์ของคุณโดยไม่มีการอัปโหลดหน้าเอกสารใดๆ ทั้งสิ้น";
+"NSPhotoLibraryUsageDescription" = "Paperlane นำเข้ารูปภาพที่คุณเลือกเพื่อให้คุณแปลงเป็นไฟล์ PDF ที่อ่านง่ายและค้นหาข้อความได้ ระบบประมวลผลรูปภาพบนอุปกรณ์ของคุณ";
+"NSFaceIDUsageDescription" = "Paperlane ใช้ Face ID เพื่อล็อคคลังเอกสารของคุณบนอุปกรณ์นี้";
+"NSContactsUsageDescription" = "Paperlane สามารถบันทึกนามบัตรที่สแกนลงในแอปรายชื่อของคุณได้โดยตรง";
+"NSUserTrackingUsageDescription" = "เราใช้ข้อมูลของคุณเพื่อแสดงโฆษณาที่ตรงกับความสนใจของคุณมากขึ้น";

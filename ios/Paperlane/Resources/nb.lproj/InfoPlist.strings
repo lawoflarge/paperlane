@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane bruker kameraet til å skanne dokumentene dine til PDF-filer. Sidene behandles på enheten din og lastes aldri opp.";
+"NSPhotoLibraryUsageDescription" = "Paperlane importerer bildene du velger, slik at du kan lage tydelige, søkbare PDF-er. Bildene behandles på enheten din.";
+"NSFaceIDUsageDescription" = "Paperlane bruker Face ID til å låse dokumentbiblioteket ditt på denne enheten.";
+"NSContactsUsageDescription" = "Paperlane kan lagre et skannet visittkort direkte i Kontakter.";
+"NSUserTrackingUsageDescription" = "Vi bruker dataene dine til å vise deg mer relevante annonser.";

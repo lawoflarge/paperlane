@@ -12,8 +12,10 @@ struct LocalizationTests {
     }
 
     @Test(arguments: [
-        "de", "es", "es-MX", "fr", "fr-CA", "it", "ja", "ko", "nl",
-        "pt-BR", "pt-PT", "ru", "tr", "zh-Hans", "zh-Hant"
+        "ar", "bn", "ca", "cs", "da", "de", "el", "es", "es-MX", "fi", "fr", "fr-CA",
+        "gu", "he", "hi", "hr", "hu", "id", "it", "ja", "kn", "ko", "ml", "mr", "ms",
+        "nb", "nl", "or", "pa", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk", "sl", "sv",
+        "ta", "te", "th", "tr", "uk", "ur", "vi", "zh-Hans", "zh-Hant"
     ])
     func translationsMatchTheApp(_ language: String) throws {
         for table in ["Localizable", "InfoPlist"] {
@@ -33,6 +35,14 @@ struct LocalizationTests {
         #expect(Set(prompts.keys) == Set(keys))
         if language.hasPrefix("zh-") {
             #expect(prompts.values.allSatisfy { $0.contains(/\p{Han}/) })
+        }
+        let controls = try strings("Localizable", language: language)
+        #expect(controls["Move left"] != controls["Move right"])
+        #expect(controls["Move up"] != controls["Move down"])
+        for key in ["%@ (compressed).pdf", "%@ (locked).pdf"] {
+            let filename = try #require(controls[key])
+            #expect(filename.hasSuffix(".pdf"))
+            #expect(!filename.contains("/"))
         }
     }
 

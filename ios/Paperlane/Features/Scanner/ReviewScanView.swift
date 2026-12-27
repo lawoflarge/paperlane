@@ -73,11 +73,11 @@ struct ReviewScanView: View {
                     if draft.pages.images.count > 1 {
                         Spacer()
                         Button { draft.pages.move(by: -1) } label: {
-                            Label("Move page earlier", systemImage: "arrow.left")
+                            Label("Move page earlier", systemImage: "arrow.backward")
                         }
                         .disabled(draft.saving || !draft.pages.hasPrevious)
                         Button { draft.pages.move(by: 1) } label: {
-                            Label("Move page later", systemImage: "arrow.right")
+                            Label("Move page later", systemImage: "arrow.forward")
                         }
                         .disabled(draft.saving || !draft.pages.hasNext)
                         Spacer()
@@ -117,14 +117,14 @@ struct ReviewScanView: View {
     private var pageControls: some View {
         HStack(spacing: 16) {
             Button { draft.pages.select(draft.pages.index - 1) } label: {
-                Image(systemName: "chevron.left").frame(width: 44, height: 44)
+                Image(systemName: "chevron.backward").frame(width: 44, height: 44)
             }
             .accessibilityLabel("Previous page")
             .disabled(!draft.pages.hasPrevious)
             Text("Page \(draft.pages.index + 1) of \(draft.pages.images.count)")
                 .font(.subheadline.weight(.semibold).monospacedDigit())
             Button { draft.pages.select(draft.pages.index + 1) } label: {
-                Image(systemName: "chevron.right").frame(width: 44, height: 44)
+                Image(systemName: "chevron.forward").frame(width: 44, height: 44)
             }
             .accessibilityLabel("Next page")
             .disabled(!draft.pages.hasNext)
@@ -138,10 +138,12 @@ struct ReviewScanView: View {
                     Button { draft.mode = option } label: {
                         VStack(spacing: 6) {
                             Image(systemName: option.systemImage).font(.system(size: 19))
-                            Text(option.label).font(.system(size: 11, weight: .medium))
+                            Text(option.label).font(.caption2.weight(.medium))
+                                .fixedSize(horizontal: true, vertical: false)
                         }
                         .foregroundStyle(draft.mode == option ? PaperTheme.accent : PaperTheme.inkSecondary)
-                        .frame(width: 66, height: 62)
+                        .padding(.horizontal, 8)
+                        .frame(minWidth: 66, minHeight: 62)
                         .background(draft.mode == option ? PaperTheme.accentWash : PaperTheme.card,
                                     in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)

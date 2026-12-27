@@ -3,7 +3,15 @@ import SwiftData
 
 @main
 struct PaperlaneApp: App {
-    @State private var iap = IAPManager()
+    private static let hostingTests: Bool = {
+        #if DEBUG
+        ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        #else
+        false
+        #endif
+    }()
+
+    @State private var iap = IAPManager(observeTransactions: !PaperlaneApp.hostingTests)
     @State private var appLock = AppLock()
     @State private var consent = ConsentManager()
     @State private var gate = AdGate()
@@ -12,20 +20,25 @@ struct PaperlaneApp: App {
 
     var body: some Scene {
         WindowGroup {
-            LibraryRoot()
-                .environment(iap)
-                .environment(appLock)
-                .environment(consent)
-                .environment(gate)
-                .environment(interstitial)
-                .task {
-                    await iap.start()
-                    await consent.refreshInformation()
-                    AdGate.bumpSession()
-                }
-                .onChange(of: scenePhase) { _, phase in
-                    if phase == .background { appLock.lockIfEnabled() }
-                }
+            if Self.hostingTests {
+                // Unit tests use local documents and their own StoreKit sessions.
+                Color.clear
+            } else {
+                LibraryRoot()
+                    .environment(iap)
+                    .environment(appLock)
+                    .environment(consent)
+                    .environment(gate)
+                    .environment(interstitial)
+                    .task {
+                        await iap.start()
+                        await consent.refreshInformation()
+                        AdGate.bumpSession()
+                    }
+                    .onChange(of: scenePhase) { _, phase in
+                        if phase == .background { appLock.lockIfEnabled() }
+                    }
+            }
         }
         .modelContainer(for: [ScannedDocument.self, Folder.self])
     }
