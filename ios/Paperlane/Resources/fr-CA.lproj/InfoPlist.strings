@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane utilise l’appareil photo pour numériser vos documents en format PDF. Les pages sont traitées sur votre appareil et ne sont jamais téléversées.";
+"NSPhotoLibraryUsageDescription" = "Paperlane importe les photos que vous choisissez pour en faire des PDF nets avec recherche de texte. Les images sont traitées sur votre appareil.";
+"NSFaceIDUsageDescription" = "Paperlane utilise Face ID pour verrouiller votre bibliothèque de documents sur cet appareil.";
+"NSContactsUsageDescription" = "Paperlane peut enregistrer une carte professionnelle numérisée directement dans vos contacts.";
+"NSUserTrackingUsageDescription" = "Nous utilisons vos données pour vous montrer des publicités plus pertinentes.";

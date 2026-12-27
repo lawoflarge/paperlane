@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane 會使用相機將文件掃描成 PDF。所有頁面都會在你的裝置上處理，絕不上傳。";
+"NSPhotoLibraryUsageDescription" = "Paperlane 會匯入你選取的照片，製作清晰、可搜尋的 PDF。影像會在你的裝置上處理。";
+"NSFaceIDUsageDescription" = "Paperlane 會使用 Face ID 鎖定這部裝置上的文件庫。";
+"NSContactsUsageDescription" = "Paperlane 可以將掃描的名片資料直接儲存到「聯絡人」。";
+"NSUserTrackingUsageDescription" = "我們會使用你的資料，向你顯示更符合你興趣的廣告。";

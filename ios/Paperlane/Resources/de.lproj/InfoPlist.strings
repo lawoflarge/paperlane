@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane scannt deine Dokumente mit der Kamera als PDF. Die Seiten werden auf deinem Gerät verarbeitet und nie hochgeladen.";
+"NSPhotoLibraryUsageDescription" = "Paperlane importiert die ausgewählten Fotos, um daraus klare, durchsuchbare PDFs zu erstellen. Die Bilder werden auf deinem Gerät verarbeitet.";
+"NSFaceIDUsageDescription" = "Paperlane sperrt die Dokumentenbibliothek auf diesem Gerät mit Face ID.";
+"NSContactsUsageDescription" = "Paperlane kann eine gescannte Visitenkarte direkt in deinen Kontakten sichern.";
+"NSUserTrackingUsageDescription" = "Wir verwenden deine Daten, um dir relevantere Werbung zu zeigen.";

@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlaneはカメラで書類をスキャンしてPDFを作成します。各ページはデバイス上で処理され、アップロードされることはありません。";
+"NSPhotoLibraryUsageDescription" = "Paperlaneは選択した写真を読み込み、文字検索ができる鮮明なPDFを作成します。画像はデバイス上で処理されます。";
+"NSFaceIDUsageDescription" = "Paperlaneでは、このデバイス上の書類ライブラリをFace IDでロックします。";
+"NSContactsUsageDescription" = "Paperlaneでは、スキャンした名刺の情報を「連絡先」に直接保存できます。";
+"NSUserTrackingUsageDescription" = "より関連性の高い広告を表示するために、あなたのデータを使用します。";

@@ -10,10 +10,15 @@ struct AutoNamerTests {
         #expect(name.hasPrefix("INVOICE 2026"))
     }
 
-    @Test func fallsBackToDateWhenNoText() {
+    @Test func fallsBackToDateWhenNoText() throws {
         let name = AutoNamer.suggest(ocrText: "   \n  ", date: fixedDate)
-        let prefix = Bundle.main.preferredLocalizations.first == "zh-Hans" ? "扫描件 " : "Scan "
-        #expect(name.hasPrefix(prefix))
+        let stamp = fixedDate.formatted(date: .abbreviated, time: .omitted)
+        let language = try #require(Bundle.main.preferredLocalizations.first)
+        let url = Bundle.main.bundleURL.appendingPathComponent("\(language).lproj/Localizable.strings")
+        let entries = try PropertyListDecoder().decode([String: String].self, from: Data(contentsOf: url))
+        let format = try #require(entries["Scan %@"])
+        #expect(name == format.replacingOccurrences(of: "%@", with: stamp))
+        #expect(name.contains(stamp))
     }
 
     @Test func shortChineseDocumentTypeIsAUsableTitle() {

@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "O Paperlane usa a câmara para digitalizar os seus documentos em PDF. As páginas são processadas no seu dispositivo e nunca são enviadas para um servidor.";
+"NSPhotoLibraryUsageDescription" = "O Paperlane importa as fotografias que escolher para criar ficheiros PDF nítidos com texto pesquisável. As imagens são processadas no seu dispositivo.";
+"NSFaceIDUsageDescription" = "O Paperlane usa o Face ID para bloquear a sua biblioteca de documentos neste dispositivo.";
+"NSContactsUsageDescription" = "O Paperlane pode guardar um cartão de visita digitalizado diretamente nos seus contactos.";
+"NSUserTrackingUsageDescription" = "Usamos os seus dados para lhe mostrar anúncios mais relevantes.";
