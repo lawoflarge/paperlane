@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane usa la fotocamera per scansionare i tuoi documenti in PDF. Le pagine vengono elaborate sul tuo dispositivo e non vengono mai caricate online.";
+"NSPhotoLibraryUsageDescription" = "Paperlane importa le foto che scegli per trasformarle in PDF nitidi con testo ricercabile. Le immagini vengono elaborate sul tuo dispositivo.";
+"NSFaceIDUsageDescription" = "Paperlane usa Face ID per bloccare la libreria dei documenti su questo dispositivo.";
+"NSContactsUsageDescription" = "Paperlane può salvare un biglietto da visita scansionato direttamente nei tuoi contatti.";
+"NSUserTrackingUsageDescription" = "Usiamo i tuoi dati per mostrarti annunci più pertinenti.";

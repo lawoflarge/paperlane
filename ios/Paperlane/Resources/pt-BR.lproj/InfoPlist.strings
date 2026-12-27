@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "O Paperlane usa a câmera para escanear seus documentos em PDF. As páginas são processadas no seu dispositivo e nunca são enviadas a um servidor.";
+"NSPhotoLibraryUsageDescription" = "O Paperlane importa as fotos que você escolher para criar PDFs nítidos com texto pesquisável. As imagens são processadas no seu dispositivo.";
+"NSFaceIDUsageDescription" = "O Paperlane usa o Face ID para bloquear sua biblioteca de documentos neste dispositivo.";
+"NSContactsUsageDescription" = "O Paperlane pode salvar um cartão de visita escaneado diretamente nos seus contatos.";
+"NSUserTrackingUsageDescription" = "Usamos seus dados para mostrar anúncios mais relevantes para você.";

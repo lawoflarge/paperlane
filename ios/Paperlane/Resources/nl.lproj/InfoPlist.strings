@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane gebruikt de camera om je documenten als pdf te scannen. De pagina’s worden op je apparaat verwerkt en nooit geüpload.";
+"NSPhotoLibraryUsageDescription" = "Paperlane importeert de foto’s die je kiest om er heldere, doorzoekbare pdf’s van te maken. De afbeeldingen worden op je apparaat verwerkt.";
+"NSFaceIDUsageDescription" = "Paperlane gebruikt Face ID om je documentenbibliotheek op dit apparaat te vergrendelen.";
+"NSContactsUsageDescription" = "Paperlane kan een gescand visitekaartje rechtstreeks in Contacten bewaren.";
+"NSUserTrackingUsageDescription" = "We gebruiken je gegevens om je relevantere advertenties te tonen.";

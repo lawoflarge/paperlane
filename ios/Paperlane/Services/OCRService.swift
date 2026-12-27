@@ -57,14 +57,22 @@ struct OCRService {
             .joined(separator: "\n")
     }
 
+    func recognitionLanguages(_ supported: [String]) -> [String]? {
+        guard let language, supported.contains("en-US"),
+              let base = language.split(separator: "-").first, base != "en" else { return nil }
+        if supported.contains(language) { return [language, "en-US"] }
+        // A regional fallback is useful for Spanish or Portuguese. Never switch Chinese scripts.
+        guard base != "zh", let regional = supported.first(where: { $0.hasPrefix("\(base)-") }) else { return nil }
+        return [regional, "en-US"]
+    }
+
     private func recognize(_ cgImage: CGImage) -> [VNRecognizedTextObservation] {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = true
-        // Vision needs Chinese first to recognize mixed Chinese and English pages.
-        if language == "zh-Hans", let supported = try? request.supportedRecognitionLanguages(),
-           supported.contains("zh-Hans"), supported.contains("en-US") {
-            request.recognitionLanguages = ["zh-Hans", "en-US"]
+        if let supported = try? request.supportedRecognitionLanguages(),
+           let preferred = recognitionLanguages(supported) {
+            request.recognitionLanguages = preferred
         }
         let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
         try? handler.perform([request])

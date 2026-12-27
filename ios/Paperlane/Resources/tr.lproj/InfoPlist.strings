@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane, belgelerinizi PDF olarak taramak için kamerayı kullanır. Sayfalar aygıtınızda işlenir ve hiçbir zaman yüklenmez.";
+"NSPhotoLibraryUsageDescription" = "Paperlane, seçtiğiniz fotoğrafları net ve aranabilir PDF’lere dönüştürmek için içe aktarır. Görüntüler aygıtınızda işlenir.";
+"NSFaceIDUsageDescription" = "Paperlane, bu aygıttaki belge arşivinizi kilitlemek için Face ID’yi kullanır.";
+"NSContactsUsageDescription" = "Paperlane, taradığınız bir kartviziti doğrudan Kişiler’e kaydedebilir.";
+"NSUserTrackingUsageDescription" = "Size daha uygun reklamlar göstermek için verilerinizi kullanırız.";

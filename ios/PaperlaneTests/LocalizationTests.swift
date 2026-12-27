@@ -11,24 +11,33 @@ struct LocalizationTests {
         return try #require(plist as? [String: String])
     }
 
-    @Test(arguments: ["Localizable", "InfoPlist"])
-    func simplifiedChineseHasMatchingKeysAndArguments(_ table: String) throws {
-        let english = try strings(table, language: "en")
-        let chinese = try strings(table, language: "zh-Hans")
-        #expect(!english.isEmpty)
-        #expect(english.keys == chinese.keys)
-        for (key, source) in english {
-            let translation = try #require(chinese[key])
-            #expect(!translation.isEmpty)
-            let placeholders = /%(?:lld|@)/
-            #expect(source.matches(of: placeholders).map(\.output) == translation.matches(of: placeholders).map(\.output))
+    @Test(arguments: [
+        "de", "es", "es-MX", "fr", "fr-CA", "it", "ja", "ko", "nl",
+        "pt-BR", "pt-PT", "ru", "tr", "zh-Hans", "zh-Hant"
+    ])
+    func translationsMatchTheApp(_ language: String) throws {
+        for table in ["Localizable", "InfoPlist"] {
+            let english = try strings(table, language: "en")
+            let localized = try strings(table, language: language)
+            #expect(!english.isEmpty)
+            #expect(english.keys == localized.keys)
+            for (key, source) in english {
+                let translation = try #require(localized[key])
+                #expect(!translation.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "\(key)")
+                #expect(arguments(in: source) == arguments(in: translation), "\(key)")
+                #expect(source.components(separatedBy: "%%").count == translation.components(separatedBy: "%%").count, "\(key)")
+            }
+        }
+        let prompts = try strings("InfoPlist", language: language)
+        let keys = Bundle.main.infoDictionary?.keys.filter { $0.hasSuffix("UsageDescription") } ?? []
+        #expect(Set(prompts.keys) == Set(keys))
+        if language.hasPrefix("zh-") {
+            #expect(prompts.values.allSatisfy { $0.contains(/\p{Han}/) })
         }
     }
 
-    @Test func permissionPromptsMatchTheApp() throws {
-        let prompts = try strings("InfoPlist", language: "zh-Hans")
-        let keys = Bundle.main.infoDictionary?.keys.filter { $0.hasSuffix("UsageDescription") } ?? []
-        #expect(Set(prompts.keys) == Set(keys))
-        #expect(prompts.values.allSatisfy { $0.contains(/\p{Han}/) })
+    private func arguments(in value: String) -> [String] {
+        // A literal percent sign precedes the number in Turkish.
+        value.replacingOccurrences(of: "%%", with: "").matches(of: /%(?:lld|@)/).map { String($0.output) }
     }
 }
