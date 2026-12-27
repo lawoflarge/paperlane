@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane menggunakan kamera untuk mengimbas dokumen anda menjadi fail PDF. Halaman diproses pada peranti anda dan tidak pernah dimuat naik.";
+"NSPhotoLibraryUsageDescription" = "Paperlane mengimport foto pilihan anda supaya anda boleh menukarnya kepada PDF yang kemas dan boleh dicari teksnya. Imej diproses pada peranti anda.";
+"NSFaceIDUsageDescription" = "Paperlane menggunakan Face ID untuk mengunci pustaka dokumen anda pada peranti ini.";
+"NSContactsUsageDescription" = "Paperlane boleh menyimpan kad perniagaan yang diimbas terus ke Kenalan anda.";
+"NSUserTrackingUsageDescription" = "Kami menggunakan data anda untuk memaparkan iklan yang lebih relevan kepada anda.";

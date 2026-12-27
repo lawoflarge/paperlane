@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane skannaa asiakirjasi kameralla PDF-tiedostoiksi. Sivut käsitellään laitteellasi, eikä niitä koskaan ladata palvelimelle.";
+"NSPhotoLibraryUsageDescription" = "Paperlane tuo valitsemasi kuvat, jotta voit luoda selkeitä PDF-tiedostoja, joista voi hakea tekstiä. Kuvat käsitellään laitteellasi.";
+"NSFaceIDUsageDescription" = "Paperlane lukitsee tämän laitteen asiakirjakirjaston Face ID:n avulla.";
+"NSContactsUsageDescription" = "Paperlane voi tallentaa skannatun käyntikortin suoraan Yhteystietoihin.";
+"NSUserTrackingUsageDescription" = "Käytämme tietojasi näyttääksemme sinulle osuvampia mainoksia.";

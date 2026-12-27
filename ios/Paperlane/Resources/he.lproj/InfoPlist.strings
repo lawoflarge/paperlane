@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "יישום Paperlane משתמש במצלמה לסריקת המסמכים שלך לקובצי PDF. העמודים מעובדים במכשיר שלך ולעולם אינם מועלים לשרת.";
+"NSPhotoLibraryUsageDescription" = "יישום Paperlane מייבא תמונות לפי בחירתך כדי להמיר אותן לקובצי PDF ברורים שניתן לחפש בהם. התמונות מעובדות במכשיר שלך.";
+"NSFaceIDUsageDescription" = "יישום Paperlane משתמש ב־Face ID לנעילת ספריית המסמכים במכשיר זה.";
+"NSContactsUsageDescription" = "יישום Paperlane יכול לשמור כרטיס ביקור סרוק ישירות ב״אנשי קשר״.";
+"NSUserTrackingUsageDescription" = "אנו משתמשים בנתונים שלך כדי להציג לך פרסומות רלוונטיות יותר.";

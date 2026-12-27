@@ -22,6 +22,8 @@ struct MarkupView: View {
                 }
                 .frame(width: geo.size.width, height: geo.size.height)
             }
+            // PencilKit flattens the drawing into physical page coordinates.
+            .environment(\.layoutDirection, .leftToRight)
             .background(Color.black.ignoresSafeArea())
             .navigationTitle("Markup & sign")
             .navigationBarTitleDisplayMode(.inline)

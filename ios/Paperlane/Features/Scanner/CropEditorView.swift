@@ -38,6 +38,8 @@ struct CropEditorView: View {
                 }
                 .frame(width: geo.size.width, height: geo.size.height)
             }
+            // The image, drag locations and VoiceOver offsets share a physical left edge.
+            .environment(\.layoutDirection, .leftToRight)
             .padding(22)
             .background(Color.black.ignoresSafeArea())
             .navigationTitle("Adjust crop")

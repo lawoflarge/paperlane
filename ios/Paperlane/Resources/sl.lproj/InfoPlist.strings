@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane uporablja kamero za skeniranje dokumentov v datoteke PDF. Strani se obdelujejo v vaši napravi in se nikoli ne nalagajo na strežnik.";
+"NSPhotoLibraryUsageDescription" = "Paperlane uvozi izbrane fotografije, da lahko iz njih izdelate jasne datoteke PDF z možnostjo iskanja po besedilu. Slike se obdelujejo v vaši napravi.";
+"NSFaceIDUsageDescription" = "Paperlane s funkcijo Face ID zaklene knjižnico dokumentov v tej napravi.";
+"NSContactsUsageDescription" = "Paperlane lahko skenirano vizitko shrani neposredno v Stike.";
+"NSUserTrackingUsageDescription" = "Vaše podatke uporabljamo za prikazovanje oglasov, ki so za vas ustreznejši.";

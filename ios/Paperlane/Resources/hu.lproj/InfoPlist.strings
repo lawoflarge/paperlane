@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "A Paperlane a kamerával olvassa be a dokumentumait PDF-fájlokba. Az oldalakat a készülékén dolgozza fel, és soha nem tölti fel őket.";
+"NSPhotoLibraryUsageDescription" = "A Paperlane importálja az Ön által kiválasztott fotókat, hogy tiszta, kereshető PDF-eket készíthessen belőlük. A képek feldolgozása a készülékén történik.";
+"NSFaceIDUsageDescription" = "A Paperlane a Face ID segítségével zárolja a dokumentumtárat ezen a készüléken.";
+"NSContactsUsageDescription" = "A Paperlane a beolvasott névjegykártyát közvetlenül a Kontaktokba mentheti.";
+"NSUserTrackingUsageDescription" = "Az adatait arra használjuk, hogy az Ön számára relevánsabb hirdetéseket jelenítsünk meg.";

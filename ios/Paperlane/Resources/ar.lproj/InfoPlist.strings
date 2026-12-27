@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "يستخدم Paperlane الكاميرا لمسح مستنداتك ضوئيًا وتحويلها إلى ملفات PDF. تتم معالجة الصفحات على جهازك ولا تُرفع إلى الإنترنت مطلقًا.";
+"NSPhotoLibraryUsageDescription" = "يستورد Paperlane الصور التي تختارها لتتمكن من تحويلها إلى ملفات PDF واضحة وقابلة للبحث. تتم معالجة الصور على جهازك.";
+"NSFaceIDUsageDescription" = "يستخدم Paperlane ميزة Face ID لقفل مكتبة مستنداتك على هذا الجهاز.";
+"NSContactsUsageDescription" = "يمكن لـ Paperlane حفظ بطاقة عمل ممسوحة ضوئيًا مباشرةً في «جهات الاتصال».";
+"NSUserTrackingUsageDescription" = "نستخدم بياناتك لعرض إعلانات أكثر ملاءمة لك.";

@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "Paperlane તમારા દસ્તાવેજો સ્કૅન કરીને PDF બનાવવા માટે કૅમેરા વાપરે છે. પાનાં પર તમારા ઉપકરણમાં જ પ્રક્રિયા થાય છે અને તે ક્યારેય અપલોડ થતાં નથી.";
+"NSPhotoLibraryUsageDescription" = "Paperlane તમે પસંદ કરેલા ફોટા ઇમ્પોર્ટ કરે છે, જેથી તમે લખાણ શોધી શકાય એવી સ્પષ્ટ PDF બનાવી શકો. છબીઓ પર તમારા ઉપકરણમાં જ પ્રક્રિયા થાય છે.";
+"NSFaceIDUsageDescription" = "Paperlane આ ઉપકરણ પર તમારી દસ્તાવેજ લાઇબ્રેરી લૉક કરવા Face ID વાપરે છે.";
+"NSContactsUsageDescription" = "Paperlane સ્કૅન કરેલું બિઝનેસ કાર્ડ સીધું તમારા સંપર્કોમાં સાચવી શકે છે.";
+"NSUserTrackingUsageDescription" = "તમને વધુ અનુરૂપ જાહેરાતો બતાવવા માટે અમે તમારો ડેટા વાપરીએ છીએ.";
