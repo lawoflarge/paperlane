@@ -1,6 +1,6 @@
 # Paperlane Pricing
 
-Paperlane 2.2.1 has English and Simplified Chinese interfaces on iPhone and iPad. It requires iOS or iPadOS 17 or later.
+Paperlane 2.2.2 has English and Simplified Chinese interfaces on iPhone and iPad. It requires iOS or iPadOS 17 or later.
 
 ## Free
 - Price: Free (no subscription, no recurring charge).

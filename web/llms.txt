@@ -1,6 +1,6 @@
 # Paperlane: Scan to PDF
 
-> Paperlane scans paper or combines up to 12 photos at a time into one searchable PDF on iPhone and iPad. It recognizes printed text on your device and lets you search your library. The app is free with ads, with no watermark, subscription or account. Paperlane 2.2.1 has English and Simplified Chinese interfaces and requires iOS or iPadOS 17 or later.
+> Paperlane scans paper or combines up to 12 photos at a time into one searchable PDF on iPhone and iPad. It recognizes printed text on your device and lets you search your library. The app is free with ads, with no watermark, subscription or account. Paperlane 2.2.2 has English and Simplified Chinese interfaces and requires iOS or iPadOS 17 or later.
 
 ## App
 - [Download on the App Store](https://apps.apple.com/us/app/paperlane-scan-to-pdf/id6780053638) for iPhone or iPad. Apple lists Paperlane under Productivity and Utilities.
