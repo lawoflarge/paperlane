@@ -58,6 +58,23 @@ select { max-width: 100%; background: var(--card); border: 1px solid var(--ink-3
 .app-link .icon { border-radius: 13px; display: block; margin-bottom: 18px; }
 .app-link h2 { font-size: 26px; }
 .app-link p { font-size: 16px; color: var(--ink-2); line-height: 1.5; }
+.app-link .example-photo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--action);
+  text-decoration: none;
+}
+.example-photo img { flex: none; object-fit: contain; border-radius: 3px; }
+.example-photo span { overflow-wrap: anywhere; }
+.example-photo small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--ink-2); }
+.app-link .example-photo:is(:hover, :focus-visible) { border-color: currentColor; text-decoration: underline; }
 .app-link .price { color: var(--ink); font-size: 14px; margin-top: 14px; font-weight: 600; }
 .app-link .aso-badge { display: block; margin: 20px 0 0; width: fit-content; }
 .app-link figure { margin: 26px 0 0; }
