@@ -81,11 +81,24 @@ test('each guide has one fixed App Store destination and no user input', async (
     assert.equal(links[0][1], links[1][1])
     const url = new URL(links[0][1].replaceAll('&amp;', '&'))
     const campaign = lang === 'en' ? 'pl_find_en' : 'pl_find_zh'
-    assert.equal(url.href, `https://apps.apple.com/app/id6780053638?ct=${campaign}&mt=8&pt=128877661`)
+    assert.equal(url.href, `https://apps.apple.com/app/id6780053638?ct=${campaign}&mt=8&pt=128877661&ppid=248ff5bf-e6f0-4bf5-8a62-4f3e9204f429`)
     assert.ok(page.includes(`data-aso-cta="${campaign}"`))
     assert.ok(page.includes(`data-aso-cta="${campaign}_hero"`))
     assert.doesNotMatch(page, /<(form|input|textarea)\b|contenteditable/i)
     assert.deepEqual(page.match(/<script[^>]*>/g), ['<script defer src="/analytics.js">'])
+  }
+})
+
+test('the OCR guide sends only its two feature links to the searchable PDF preview', async () => {
+  const page = await text('/searchable-pdf-ocr-iphone.html')
+  const links = [...page.matchAll(/<a [^>]*href="(https:[^"]+)"[^>]*data-aso-cta="([^"]+)"/g)]
+  assert.deepEqual(links.map(([, , tag]) => tag), ['nav', 'ocr-hero', 'ocr-mid', 'footer'])
+  for (const [, href, tag] of links) {
+    const url = new URL(href.replaceAll('&amp;', '&'))
+    assert.equal(url.origin + url.pathname, 'https://apps.apple.com/app/id6780053638')
+    const expected = { ct: tag, mt: '8', pt: '128877661' }
+    if (tag.startsWith('ocr-')) expected.ppid = '248ff5bf-e6f0-4bf5-8a62-4f3e9204f429'
+    assert.deepEqual([...url.searchParams].sort(), Object.entries(expected).sort())
   }
 })
 

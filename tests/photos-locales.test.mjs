@@ -88,14 +88,34 @@ test('both languages use one local converter, matching page controls and fixed S
     assert.match(html, /id="status" role="status" aria-live="polite"/)
     assert.match(html, /<label for="size">/)
     const campaign = lang === 'en' ? 'paperlane_pdf_web' : 'paperlane_pdf_web_zh'
-    const destination = 'https://apps.apple.com/app/id6780053638?pt=128877661&amp;ct=' + campaign + '&amp;mt=8'
+    const destination = 'https://apps.apple.com/app/id6780053638?pt=128877661&amp;ct=' + campaign + '&amp;mt=8&amp;ppid=248ff5bf-e6f0-4bf5-8a62-4f3e9204f429'
     assert.deepEqual([...html.matchAll(/<a [^>]*href="(https:[^"]+)"/g)].map(([, href]) => href),
       [destination, destination])
   }
-  // The QR was decoded offline at 135, 270 and 405 px for the same app, provider and paperlane_pdf_qr_zh.
-  const qr = await readFile(web('/zh-hans/photos-app.svg'))
-  assert.equal(createHash('sha256').update(qr).digest('hex'),
-    '3e6743d97bf231fb4408ffa8de46cd6fb25b4f84c65e680fb80cdf62eaab4c48')
+  // Both QR codes decoded at 159, 318 and 477 px with the search preview and their original QR campaigns.
+  for (const [prefix, digest] of [
+    ['', '20a9fd6161cfe059a0373437bf41258a6dad928f3d403a058aa90a580f3ff09f'],
+    ['/zh-hans', '485d790e814e28911768c68527fb2cffed6397cb0afa950112d4388c8e8fc091'],
+  ]) {
+    const qr = await readFile(web(prefix + '/photos-app.svg'))
+    assert.equal(createHash('sha256').update(qr).digest('hex'), digest)
+    const page = await read(prefix + '/photos-to-pdf.html')
+    assert.ok(page.includes('src="' + prefix + '/photos-app.svg" width="159" height="159"'))
+  }
+})
+
+test('both PDF downloads explain how to make a searchable copy from the original photos', async () => {
+  for (const [lang, path] of Object.entries(paths)) {
+    const html = await read(path + '.html')
+    const controls = html.match(/<div class="controls" id="controls" hidden>([\s\S]*?)<\/div>/)?.[1]
+    assert.ok(controls)
+    assert.match(controls, /id="save"[^>]+aria-describedby="search-tip"/)
+    const tip = controls.match(/<p id="search-tip">(.+?)<\/p>/)?.[1]
+    assert.ok(tip)
+    assert.match(tip, lang === 'en' ? /image-only.+original photos.+searchable/ : /只有图片.+保留原图.+可搜索/)
+    assert.match(tip, /<a href="#searchable">[^<]*Paperlane[^<]*<\/a>/)
+    assert.match(html, /<h2 id="searchable">/)
+  }
 })
 
 test('search metadata, links and sitemap agree on both clean URLs', async () => {
