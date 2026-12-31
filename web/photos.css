@@ -3,6 +3,14 @@
 @media (prefers-color-scheme: dark) {
   :root { --accent: #ffa790; --action: #ffac94; --local: #89c899; }
 }
+.tool-nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.tool-nav a { padding-block: 6px; }
+main:lang(zh-Hans) { line-height: 1.8; line-break: strict; }
+main:lang(zh-Hans) :is(h1, h2) { line-height: 1.3; letter-spacing: 0; }
+main:lang(zh-Hans) :is(.lede, .app-link p) { line-height: 1.7; }
+main:lang(zh-Hans) .lede { max-width: 29em; }
+main:lang(zh-Hans) .guide { --measure: 38em; }
+.app-download { margin-top: 16px; text-align: center; }
 .workbench { display: grid; grid-template-columns: minmax(0, 1fr) 242px; gap: clamp(32px, 6vw, 72px); padding: 48px 0; }
 .workbench .lede { max-width: 42ch; margin: 12px 0 24px; font-size: 18px; line-height: 1.5; }
 button, select, .primary { font: inherit; cursor: pointer; font-weight: 600; font-size: 16px; color: var(--ink); min-height: 44px; }
@@ -29,7 +37,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
 .page-heading h2 { margin: 0; font-size: 22px; }
 .controls { margin-top: 12px; }
 .controls label { font-size: 15px; font-weight: 600; }
-select { background: var(--card); border: 1px solid var(--ink-3); border-radius: 9px; padding: 8px; }
+select { max-width: 100%; background: var(--card); border: 1px solid var(--ink-3); border-radius: 9px; padding: 8px; }
 .controls .primary { flex: 1; min-width: 160px; }
 #pages { list-style: none; margin: 0; padding: 0; }
 #pages:not(:empty) { margin-bottom: 16px; }

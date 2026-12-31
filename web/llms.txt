@@ -19,7 +19,7 @@
 - Paperlane Pro is a one-time purchase that removes ads and adds the Copy text command, text and Word export, smart rename, merging separate saved PDFs, JPG and PNG export of the first page only, compression, markup, signing, business card contact export and password protection.
 
 ## Browser tool
-- The [browser converter](https://getpaperlane.vercel.app/photos-to-pdf) turns up to 12 photos into one image-only PDF without uploading them. It supports photo size, A4 and US Letter. Use the iPhone or iPad app for on-device text recognition.
+- The browser converter in [English](https://getpaperlane.vercel.app/photos-to-pdf) and [Simplified Chinese](https://getpaperlane.vercel.app/zh-hans/photos-to-pdf) turns up to 12 photos into one image-only PDF without uploading them. Try two sample pages without selecting personal photos. It supports photo proportions, A4 and US Letter. For on-device text recognition, select the original photos in the iPhone or iPad app.
 - [Compare two sample PDFs](https://getpaperlane.vercel.app/searchable-pdf-ocr-iphone#check) from the same photo. A text search finds “speckled” once in the sample with a Tesseract text layer and zero times in the image-only file. The app uses Apple Vision and its results can differ.
 
 ## Privacy

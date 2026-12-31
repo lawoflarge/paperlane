@@ -1,15 +1,17 @@
+import { photoCopy } from './photos-copy.mjs'
+
 // Each image comes from an opaque RGB canvas in this browser.
 export const limit = 12
 export const maxBytes = 25 * 1024 * 1024
 export const formats = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif']
 export class DimensionError extends Error {}
 
-export function checkFiles(files, existing) {
+export function checkFiles(files, existing, text = photoCopy('en')) {
   if (!files.length) return
-  if (files.length + existing > limit) throw new Error('Choose up to 12 photos in total.')
+  if (files.length + existing > limit) throw new Error(text.tooMany)
   for (const file of files) {
-    if (!formats.includes(file.type)) throw new Error('Choose JPG, PNG, WebP or a supported HEIC photo.')
-    if (!file.size || file.size > maxBytes) throw new Error('Choose nonempty photos up to 25 MB each.')
+    if (!formats.includes(file.type)) throw new Error(text.unsupported)
+    if (!file.size || file.size > maxBytes) throw new Error(text.fileSize)
   }
 }
 
