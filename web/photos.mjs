@@ -1,5 +1,7 @@
 import { checkFiles, checkHeader, createPDF, DimensionError, fit, limit } from './photo-pdf.mjs'
+import { photoCopy } from './photos-copy.mjs'
 
+const copy = photoCopy(document.documentElement.lang)
 const byId = id => document.getElementById(id)
 const converter = byId('converter')
 const files = byId('files')
@@ -93,7 +95,7 @@ function move(index, direction) {
   if (to < 0 || to >= pages.length) return
   const [page] = pages.splice(index, 1)
   pages.splice(to, 0, page)
-  render('Moved page ' + (index + 1) + ' to position ' + (to + 1) + '.')
+  render(copy.moved(index + 1, to + 1))
   focusPage(to, direction < 0 ? 0 : 1)
 }
 
@@ -101,7 +103,7 @@ function remove(index) {
   if (busy) return
   const [page] = pages.splice(index, 1)
   URL.revokeObjectURL(page.preview)
-  render('Removed page ' + (index + 1) + '.')
+  render(copy.removed(index + 1))
   focusPage(Math.min(index, pages.length - 1), 2)
 }
 
@@ -113,7 +115,7 @@ function rowFor(page, index) {
   thumb.alt = ''
   const label = document.createElement('div')
   label.className = 'label'
-  label.textContent = 'Page ' + number
+  label.textContent = copy.page(number)
   const name = document.createElement('small')
   name.dir = 'auto'
   name.textContent = page.name
@@ -121,9 +123,9 @@ function rowFor(page, index) {
   label.append(name)
   const buttons = document.createElement('div')
   buttons.append(
-    button('↑', 'Move page ' + number + ' earlier', () => move(index, -1), index === 0),
-    button('↓', 'Move page ' + number + ' later', () => move(index, 1), index === pages.length - 1),
-    button('×', 'Remove page ' + number, () => remove(index))
+    button('↑', copy.earlier(number), () => move(index, -1), index === 0),
+    button('↓', copy.later(number), () => move(index, 1), index === pages.length - 1),
+    button('×', copy.remove(number), () => remove(index))
   )
   row.append(thumb, label, buttons)
   return row
@@ -137,11 +139,11 @@ function render(info = '') {
   save.removeAttribute('href')
   byId('controls').hidden = true
   byId('heading').hidden = !hasPages
-  byId('count').textContent = count === 1 ? '1 page' : count + ' pages'
+  byId('count').textContent = copy.count(count)
   drop.classList.toggle('populated', hasPages)
   byId('empty').hidden = sample.hidden = byId('formats').hidden = hasPages
   choose.hidden = count >= limit
-  choose.textContent = hasPages ? 'Add photos' : 'Choose photos'
+  choose.textContent = hasPages ? copy.add : copy.choose
   list.replaceChildren(...pages.map(rowFor))
   if (hasPages) {
     try {
@@ -149,10 +151,10 @@ function render(info = '') {
       previousPDF = URL.createObjectURL(pdf)
       save.href = previousPDF
       const label = pdf.size < 1000000 ? Math.ceil(pdf.size / 1000) + ' KB' : (pdf.size / 1000000).toFixed(1) + ' MB'
-      save.textContent = 'Download PDF · ' + label
+      save.textContent = copy.download(label)
       byId('controls').hidden = false
     } catch {
-      message('Couldn’t create the PDF. Try removing a page or using smaller photos.', true)
+      message(copy.pdfError, true)
       return
     }
   }
@@ -162,7 +164,7 @@ function render(info = '') {
 async function addPhotos(input) {
   if (busy || !input.length) return
   try {
-    checkFiles(input, pages.length)
+    checkFiles(input, pages.length, copy)
   } catch (error) {
     message(error.message, true)
     return
@@ -176,17 +178,17 @@ async function addPhotos(input) {
   const incoming = []
   try {
     for (const file of input) {
-      message('Preparing photo ' + (incoming.length + 1) + ' of ' + input.length + '…')
+      message(copy.preparing(incoming.length + 1, input.length))
       incoming.push(await toPage(file))
     }
     pages.push(...incoming)
-    render('Your PDF is ready. Use the arrows to change page order.')
+    render(copy.ready(pages.length))
     if (restoreFocus && document.activeElement === document.body && previousPDF) save.focus()
   } catch (error) {
     for (const page of incoming) URL.revokeObjectURL(page.preview)
     byId('controls').hidden = !previousPDF
-    const hint = error instanceof DimensionError ? error.message : 'Try a JPG or PNG.'
-    message('Photo ' + (incoming.length + 1) + ' could not be opened. No new pages were added. ' + hint, true)
+    const hint = error instanceof DimensionError ? copy.dimensions : copy.unreadable
+    message(copy.failed(incoming.length + 1, hint), true)
   } finally {
     list.inert = false
     choose.disabled = sample.disabled = clear.disabled = size.disabled = false
@@ -199,7 +201,7 @@ async function samplePhoto(name, title, lines) {
   const canvas = draw(800, 1050, ctx => {
     ctx.fillStyle = '#a73820'
     ctx.font = 'bold 24px sans-serif'
-    ctx.fillText('WILLOW   /   CERAMICS', 64, 96)
+    ctx.fillText(copy.studio, 64, 96)
     ctx.fillStyle = '#1a1714'
     ctx.font = 'bold 62px Georgia, serif'
     ctx.fillText(title, 64, 210)
@@ -229,22 +231,22 @@ drop.addEventListener('drop', event => {
   drop.classList.remove('drag')
   addPhotos(Array.from(event.dataTransfer.files))
 })
-size.addEventListener('change', () => render('Page size updated.'))
+size.addEventListener('change', () => render(copy.resized))
 clear.addEventListener('click', () => {
   for (const page of pages) URL.revokeObjectURL(page.preview)
   pages.length = 0
-  render('Cleared all pages.')
+  render(copy.cleared)
   choose.focus()
 })
 sample.addEventListener('click', async () => {
   if (busy) return
   sample.disabled = true
   try {
-    const first = await samplePhoto('Checklist.jpg', 'Market checklist', ['Canvas canopy', 'Oak display stands', 'Two folding tables', 'Card reader and cable', 'Paper bags and labels'])
-    const second = await samplePhoto('Inventory.jpg', 'Studio inventory', ['48 speckled mugs', '35 small plates', '32 espresso cups', '20 oatmeal bowls', '18 pitchers'])
-    if (!pages.length && !busy) await addPhotos([first, second])
+    const examples = []
+    for (const page of copy.samples) examples.push(await samplePhoto(...page))
+    if (!pages.length && !busy) await addPhotos(examples)
   } catch {
-    message('Couldn’t prepare the sample. Choose a photo on this device instead.', true)
+    message(copy.sampleError, true)
   } finally {
     sample.disabled = false
   }

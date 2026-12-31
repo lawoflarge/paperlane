@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { createPDF } from '../web/photo-pdf.mjs'
+import { photoCopy } from '../web/photos-copy.mjs'
 
 const file = path => fileURLToPath(new URL('../web/' + path, import.meta.url))
 const original = 'samples/inventory.jpg'
@@ -34,7 +35,7 @@ test('the exported PDFs give the published search results', t => {
 test('the converter links to a static search test with both PDFs and the source photo', async () => {
   const converter = await readFile(file('photos-to-pdf.html'), 'utf8')
   const guide = await readFile(file('searchable-pdf-ocr-iphone.html'), 'utf8')
-  const sample = await readFile(file('photos.mjs'), 'utf8')
+  const sample = photoCopy('en').samples[1][2].join(' ')
   assert.match(converter, /href="\/searchable-pdf-ocr-iphone#check"/)
   const check = guide.match(/<section id="check"[^>]*>([\s\S]*?)<\/section>/)[1]
   for (const path of [original, imageOnly, searchable]) assert.ok(check.includes('href="/' + path + '"'))

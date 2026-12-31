@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin">
+  <title>照片转 PDF，免费将多张图片合并为一个 PDF | Paperlane</title>
+  <meta name="description" content="在浏览器里把多张 JPG、PNG 或 WebP 图片转成一份 PDF。最多 12 张，可调整顺序、按原图比例保存或排成 A4。免费、无水印，照片无需上传。">
+  <link rel="canonical" href="https://getpaperlane.vercel.app/zh-hans/photos-to-pdf">
+  <link rel="alternate" hreflang="en" href="https://getpaperlane.vercel.app/photos-to-pdf">
+  <link rel="alternate" hreflang="zh-Hans" href="https://getpaperlane.vercel.app/zh-hans/photos-to-pdf">
+  <link rel="alternate" hreflang="x-default" href="https://getpaperlane.vercel.app/photos-to-pdf">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="apple-itunes-app" content="app-id=6780053638">
+  <meta property="og:title" content="照片转 PDF，免费合并多张图片">
+  <meta property="og:description" content="每张照片一页，按顺序下载一份无水印的纯图片 PDF。转换在浏览器本地完成。">
+  <meta property="og:url" content="https://getpaperlane.vercel.app/zh-hans/photos-to-pdf">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Paperlane">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://getpaperlane.vercel.app/samples/catalog-3.jpg">
+  <meta property="og:image:width" content="1250">
+  <meta property="og:image:height" content="1610">
+  <meta property="og:image:alt" content="柳叶工作室的示例库存清单，列出了五款咖啡杯和数量。">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://getpaperlane.vercel.app/samples/catalog-3.jpg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#B04028">
+  <link rel="stylesheet" href="/aso-tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/photos.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "照片转 PDF",
+    "url": "https://getpaperlane.vercel.app/zh-hans/photos-to-pdf",
+    "description": "最多选 12 张照片，每张一页。调整顺序后，免费下载一份无水印的纯图片 PDF。",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "zh-Hans",
+    "dateModified": "2026-12-31",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+  }
+  </script>
+  <script type="module" src="/photos.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到转换工具</a>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="/">Paper<span class="mark">lane</span></a>
+      <nav class="tool-nav" aria-label="语言和下载">
+        <a class="navlink" lang="en" hreflang="en" href="/photos-to-pdf">English</a>
+        <a class="navlink" href="https://apps.apple.com/app/id6780053638?pt=128877661&amp;ct=paperlane_pdf_web_zh&amp;mt=8" rel="noreferrer">下载 iPhone 版</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="workbench">
+        <div>
+          <h1>照片转 <span class="accent">PDF</span></h1>
+          <p class="lede">最多选 12 张照片，每张一页。调整顺序后，免费下载一份无水印的纯图片 PDF。</p>
+          <noscript>请启用 JavaScript 后再使用本地转换工具。</noscript>
+          <div id="converter" hidden>
+            <div class="drop" id="drop">
+              <input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple hidden>
+              <div id="empty">
+                <svg class="paper-icon" viewBox="0 0 86 74" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="10" y="17" width="44" height="54" rx="4" transform="rotate(-12 10 17)" fill="var(--paper)"/>
+                  <rect x="32" y="4" width="44" height="57" rx="4" transform="rotate(8 32 4)" fill="var(--card)"/>
+                  <path d="m38 16 26 4m-27 4 18 3" stroke-linecap="round"/>
+                  <rect x="37" y="34" width="46" height="23" rx="4" fill="currentColor"/>
+                  <text x="60" y="50" fill="var(--card)" stroke="none" text-anchor="middle" font-size="13" font-weight="800">PDF</text>
+                </svg>
+                <p class="desktop-note">把照片拖到这里，或点击下方按钮</p>
+              </div>
+              <div class="page-heading" id="heading" hidden>
+                <h2 id="count">页面顺序</h2>
+                <button type="button" class="plain" id="clear">全部清空</button>
+              </div>
+              <ol id="pages" aria-label="PDF 页面顺序"></ol>
+              <button type="button" class="primary" id="choose">选择照片</button>
+              <p class="file-types" id="formats">JPG、PNG、WebP · 每张不超过 25 MB</p>
+              <button type="button" class="plain" id="sample">用两张示例图片试试</button>
+            </div>
+            <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+            <div class="controls" id="controls" hidden>
+              <label for="size">页面尺寸</label>
+              <select id="size">
+                <option value="photo">按原图比例</option>
+                <option value="a4">A4</option>
+                <option value="letter">美式信纸（Letter）</option>
+              </select>
+              <a class="primary" id="save" download="Paperlane.pdf">下载 PDF</a>
+            </div>
+          </div>
+          <p class="local">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v3"/></svg>
+            浏览器在本机转换，无需上传照片或注册账号。
+          </p>
+        </div>
+        <aside class="app-link" aria-labelledby="searchable">
+          <img src="/apple-touch-icon.png" class="icon" width="58" height="58" alt="">
+          <h2 id="searchable">想在 PDF 里搜文字？</h2>
+          <p>保留原图。在 Paperlane 里轻点<strong>“照片转 PDF”</strong>，重新选取原图，再轻点“保存”。设备会识别文字，生成可搜索的 PDF。</p>
+          <p class="price">免费版含广告。支持 iOS 17、iPadOS 17 或更高版本。</p>
+          <p><a href="/zh-hans/find-text-photo-pdf-iphone">跟着示例，在第 3 页找“咖啡杯”</a></p>
+          <a class="primary app-download" href="https://apps.apple.com/app/id6780053638?pt=128877661&amp;ct=paperlane_pdf_web_zh&amp;mt=8" rel="noreferrer">在 App Store 下载</a>
+          <figure class="desktop-note">
+            <img src="/zh-hans/photos-app.svg" width="135" height="135" alt="Paperlane 的 App Store 下载二维码">
+            <figcaption>用 iPhone 扫码打开 App Store</figcaption>
+          </figure>
+        </aside>
+      </div>
+      <section class="guide">
+        <h2>怎么把多张图片合成一份 PDF？</h2>
+        <p>点<strong>“用两张示例图片试试”</strong>，不用打开相册。第 1 页是市集日程，第 2 页是库存清单。点第 2 页旁的上箭头，就能把清单移到首页。选好页面尺寸，再点“下载 PDF”。</p>
+        <details><summary>怎样在 iPhone 上保存 PDF？</summary><p>如果 Safari 打开了预览，轻点分享图标，选择“存储到‘文件’”。如果直接下载了文件，可以在 Safari 的下载列表里找到它。“全部清空”只会移除网页中的页面，原图和已下载的文件都会保留。</p></details>
+        <details><summary>打印时怎么选 A4？照片会被裁掉吗？</summary><p>添加照片后，在“页面尺寸”里选 A4。横图用横向页面，竖图用纵向页面。图片会完整放进一页，多出的地方留白。只在屏幕上看，可以选“按原图比例”。</p></details>
+        <details><summary>能用 iPhone 拍的 HEIC 照片吗？</summary><p>浏览器能打开 HEIC 或 HEIF 时就可以。打不开时请改用 JPG 或 PNG。每张照片最多 25 MB、8000 万像素。转换时，每页会保存成 JPEG 图片，长边最多 2200 像素。发送前请放大检查小字和数字。</p></details>
+        <details><summary>为什么看得见“咖啡杯”，却搜不到？</summary><p>网页生成的 PDF 只含图片。库存清单上的“咖啡杯”也是图片的一部分，文件里没有文字层。要制作带文字层的 PDF，请在 iPhone 或 iPad 上用 Paperlane 从原图重新制作。网页不会把原图传给 App。</p><p>保存时，Paperlane 通过 Apple Vision 在本机识别文字（OCR）。将 App 语言设为简体中文，且设备同时支持简体中文和美式英语识别时，会优先识别简体中文。反光或模糊可能导致漏字。</p></details>
+        <details><summary>照片转 PDF 和文字识别需要付费吗？</summary><p>网页转换免费。Paperlane 免费版含广告，每次最多导入 12 张照片。文字识别、文档库搜索和分享可搜索的 PDF 都免费。需要合并多份已保存的 PDF、使用“复制文本”或导出 Word 文件时，可以一次性购买 Paperlane Pro，无需订阅。</p></details>
+      </section>
+    </main>
+    <footer><a href="/zh-hans/find-text-photo-pdf-iphone">照片转可搜索的 PDF</a> · <a href="/" hreflang="en">Paperlane 首页（英文）</a> · <a href="/privacy" hreflang="en">隐私政策（英文）</a></footer>
+  </div>
+</body>
+</html>
