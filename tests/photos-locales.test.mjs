@@ -157,3 +157,23 @@ test('Chinese copy separates browser images, free Apple Vision OCR and Pro text 
     assert.ok(page.includes(phrase), phrase)
   }
 })
+
+test('each converter offers an original photo to try in Paperlane with a word to look for', async () => {
+  for (const [lang, src, digest, phrase] of [
+    ['en', '/samples/inventory.jpg', '7371434546864bfede6d5773f082a3929e52f79a7bc721b61fe2910c17413c83', 'speckled'],
+    ['zh-Hans', '/samples/catalog-3.jpg', '612d6c160f1aeebc09a30cef89bbfa67c65fab354a65a7e6998270e04c1766c7', '咖啡杯']
+  ]) {
+    const html = await read(paths[lang] + '.html')
+    const panel = html.match(/<aside class="app-link"[^>]*>([\s\S]*?)<\/aside>/)?.[1]
+    assert.ok(panel)
+    const photo = panel.match(/<a class="example-photo" href="([^"]+)" target="_blank" rel="noopener noreferrer">([\s\S]*?)<\/a>/)
+    assert.equal(photo?.[1], src)
+    assert.ok(photo[2].includes('src="' + src + '"'))
+    assert.match(photo[2], lang === 'en' ? /new tab/ : /新标签页/)
+    assert.match(photo[2], lang === 'en' ? /Open the sample photo/ : /打开示例照片/)
+    assert.ok(panel.includes('<strong>' + phrase + '</strong>'))
+    assert.ok(panel.indexOf(photo[0]) < panel.indexOf('https://apps.apple.com'))
+    assert.equal(createHash('sha256').update(await readFile(web(src))).digest('hex'), digest)
+    assert.match(panel, lang === 'en' ? /save it to Photos.*Photos to PDF.*Save/s : /存入相册.*照片转 PDF.*保存/s)
+  }
+})
