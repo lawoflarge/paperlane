@@ -74,7 +74,7 @@ test('each guide has one fixed App Store destination and no user input', async (
   for (const [lang, path] of Object.entries(paths)) {
     const page = await text(path + '.html')
     assert.deepEqual(page.match(/<meta name="apple-itunes-app"[^>]*>/g), [
-      '<meta name="apple-itunes-app" content="app-id=6780053638">'
+      '<meta name="apple-itunes-app" content="app-id=6780053638, affiliate-data=pt=128877661&amp;ct=paperlane_banner&amp;mt=8">'
     ])
     const links = [...page.matchAll(/<a [^>]*href="(https:[^"]+)"/g)]
     assert.equal(links.length, 2)
